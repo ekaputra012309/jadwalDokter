@@ -23,7 +23,7 @@ class PoliklinikController extends Controller
     {
         if ($request->ajax()) {
             $data = Poliklinik::all();
-            // $data = Poliklinik::select(['id', 'nama_poli']);
+            
             return DataTables::of($data)
                 ->addColumn('checkbox', function($row){
                     return '<input type="checkbox" class="row-checkbox" value="'.$row->id.'">';

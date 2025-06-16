@@ -13,6 +13,9 @@
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/datatables.min.js') }}"></script>
+    {{-- select2 --}}
+    <link href="{{ asset('select2/css/select2.min.css') }}" rel="stylesheet" />
+    <script src="{{ asset('select2/js/select2.min.js') }}"></script>
     <style>
         .btn-primary {
             background-color: #2a4988 !important;
@@ -45,6 +48,8 @@
             $('#toggleSidebar').on('click', function() {
                 $('#sidebar').toggleClass('show');
             });
+
+            $('.select2').select2();
         });
     </script>
     @stack('scripts')

@@ -20,6 +20,14 @@
                         @endauth
                         <div class="row mb-3">
                             <div class="col-md-4">
+                                <label for="kode_poli" class="form-label">Kode Poliklinik</label>
+                                <input type="text" class="form-control" id="kode_poli" name="kode_poli"
+                                    placeholder="Kode Poliklinik" value="{{ old('kode_poli', $datapoli->kode_poli) }}"
+                                    required readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
                                 <label for="nama_poli" class="form-label">Nama Poliklinik</label>
                                 <input type="text" class="form-control" id="nama_poli" name="nama_poli"
                                     placeholder="Nama Poliklinik" value="{{ old('nama_poli', $datapoli->nama_poli) }}"

@@ -22,7 +22,8 @@ class PoliklinikController extends Controller
     public function getData(Request $request)
     {
         if ($request->ajax()) {
-            $data = Poliklinik::select(['id', 'nama_poli']);
+            $data = Poliklinik::all();
+            // $data = Poliklinik::select(['id', 'nama_poli']);
             return DataTables::of($data)
                 ->addColumn('checkbox', function($row){
                     return '<input type="checkbox" class="row-checkbox" value="'.$row->id.'">';
@@ -49,6 +50,7 @@ class PoliklinikController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'kode_poli' => 'required|string|max:255',
             'nama_poli' => 'required|string|max:255',
             'user_id' => 'required|exists:users,id',
         ]);
@@ -78,6 +80,7 @@ class PoliklinikController extends Controller
     public function update(Request $request, Poliklinik $poliklinik)
     {
         $request->validate([
+            'kode_poli' => 'required|string|max:255',
             'nama_poli' => 'required|string|max:255',
             'user_id' => 'required|exists:users,id',
         ]);

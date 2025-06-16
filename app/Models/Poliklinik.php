@@ -11,6 +11,7 @@ class Poliklinik extends Model
     use HasFactory;
 
     protected $fillable = [
+        'kode_poli',
         'nama_poli',
         'user_id',
     ];

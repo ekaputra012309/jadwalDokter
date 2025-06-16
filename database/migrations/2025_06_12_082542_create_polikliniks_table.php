@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('polikliniks', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_poli');
             $table->string('nama_poli');
             $table->unsignedBigInteger('user_id');
     

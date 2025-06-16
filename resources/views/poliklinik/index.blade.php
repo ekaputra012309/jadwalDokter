@@ -26,6 +26,7 @@
                                 <thead>
                                     <tr>
                                         <th><input type="checkbox" id="select-all"></th>
+                                        <th>Kode</th>
                                         <th>Nama Poliklinik</th>
                                     </tr>
                                 </thead>
@@ -45,6 +46,10 @@
                         targets: 0,
                         width: '50px'
                     }, // First column
+                    {
+                        targets: 1,
+                        width: '100px'
+                    },
                 ],
                 language: {
                     search: "_INPUT_",
@@ -58,6 +63,10 @@
                         name: 'checkbox',
                         orderable: false,
                         searchable: false
+                    },
+                    {
+                        data: 'kode_poli',
+                        name: 'kode_poli'
                     },
                     {
                         data: 'nama_poli',

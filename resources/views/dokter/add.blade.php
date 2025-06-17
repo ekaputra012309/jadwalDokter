@@ -12,7 +12,7 @@
                     <h5 class="mb-0">Input {{ $title }} Baru</h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('poliklinik.store') }}" method="post">
+                    <form action="{{ route('dokter.store') }}" method="post">
                         @csrf
                         @auth
                             <input type="hidden" name="user_id" value="{{ auth()->user()->id }}">

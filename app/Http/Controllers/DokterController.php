@@ -63,7 +63,7 @@ class DokterController extends Controller
         $request->validate([
             'nama_dokter' => 'required|string|max:255',
             'poli_id' => 'required|exists:polikliniks,id',
-            'keterangan' => 'required|string|max:255',
+            'keterangan' => 'nullable|string|max:255',
             'user_id' => 'required|exists:users,id',
         ]);
 
@@ -96,7 +96,7 @@ class DokterController extends Controller
         $request->validate([
             'nama_dokter' => 'required|string|max:255',
             'poli_id' => 'required|exists:polikliniks,id',
-            'keterangan' => 'required|string|max:255',
+            'keterangan' => 'nullable|string|max:255',
             'user_id' => 'required|exists:users,id',
         ]);
 

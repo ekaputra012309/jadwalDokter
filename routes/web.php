@@ -4,15 +4,17 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\PoliklinikController;
 use App\Http\Controllers\DokterController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\TemplateController;
 
-Route::get('/', function () {
-    return redirect('/login');
-});
+Route::get('/', [HomeController::class, 'index']);
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+    // Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
     Route::resource('poliklinik', PoliklinikController::class);
     Route::post('/poliklinik/delete-multiple', [PoliklinikController::class, 'deleteMultiple']);
     Route::get('/polikliniks/data', [PoliklinikController::class, 'getData'])->name('polikliniks.data');
@@ -20,15 +22,28 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('dokter', DokterController::class);
     Route::post('/dokter/delete-multiple', [DokterController::class, 'deleteMultiple']);
     Route::get('/dokters/data', [DokterController::class, 'getData'])->name('dokters.data');
+    Route::post('/dokters/{id}/toggle-status', [DokterController::class, 'toggleStatus']);
 
+    Route::resource('jadwal', JadwalController::class);
+    Route::post('/jadwal/delete-multiple', [JadwalController::class, 'deleteJadwal']);
+    Route::get('/jadwals/data', [JadwalController::class, 'getJadwal'])->name('jadwals.data');
+
+    Route::resource('template', TemplateController::class);
+    Route::get('/templates/data', [TemplateController::class, 'getTemplate'])->name('templates.data');
+    Route::post('/template/delete-multiple', [TemplateController::class, 'deleteTemplate']);
+    Route::get('/template/{id}/load', [TemplateController::class, 'load'])->name('template.load');
 });
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
 
 Route::post('/logout', function () {
     Auth::logout();
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return redirect('/login')->with('toast', [
+    return redirect('/')->with('toast', [
         'type' => 'success', // success | danger | warning | info
         'message' => 'You have been logged out successfully.',
     ]);

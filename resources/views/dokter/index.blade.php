@@ -29,6 +29,8 @@
                                         <th>Nama Dokter</th>
                                         <th>Spesialis</th>
                                         <th>Keterangan</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -42,16 +44,10 @@
     <script>
         $(document).ready(function() {
             let table = $('#example').DataTable({
-                // dom: 'Bfrtip',
                 columnDefs: [{
-                        targets: 0,
-                        width: '50px'
-                    }, // First column
-                    // {
-                    //     targets: 1,
-                    //     width: '100px'
-                    // },
-                ],
+                    targets: 0,
+                    width: '50px'
+                }, ],
                 language: {
                     search: "_INPUT_",
                     searchPlaceholder: "Search..."
@@ -76,7 +72,27 @@
                     {
                         data: 'keterangan',
                         name: 'keterangan'
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'id',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row, meta) {
+                            let statusButton = row.status_raw == '1' ?
+                                `<button class="btn btn-sm btn-danger toggle-status" data-id="${data}" data-status="0">Nonaktifkan</button>` :
+                                `<button class="btn btn-sm btn-success toggle-status" data-id="${data}" data-status="1">Aktifkan</button>`;
+
+                            return `                                
+                                ${statusButton}
+                            `;
+                        }
                     }
+
                 ]
             });
 
@@ -140,4 +156,31 @@
             });
         });
     </script>
+
+    <script>
+        $(document).on('click', '.toggle-status', function() {
+            const id = $(this).data('id');
+            const newStatus = $(this).data('status');
+
+            confirmModal('Yakin ingin mengubah status dokter ini?', function() {
+                $.ajax({
+                    url: `/dokters/${id}/toggle-status`,
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        status: newStatus
+                    },
+                    success: function(res) {
+                        $('#example').DataTable().ajax.reload(null,
+                            false); // reload without resetting page
+                        showToast('Status berhasil diperbarui!', 'success');
+                    },
+                    error: function() {
+                        showToast('Gagal memperbarui status.', 'danger');
+                    }
+                });
+            });
+        });
+    </script>
+
 @endsection

@@ -82,13 +82,13 @@ body {
 
 /* Active Link */
 #sidebar .nav-link.active {
-    background-color: #495057;
+    background-color: #2a4988;
     color: white;
     border-radius: 0.375rem;
 }
 
 #sidebar .nav-link.text-dark.active {
-    background-color: #495057;
+    background-color: #2a4988;
     color: white;
     border-radius: 0.375rem;
 }
@@ -112,4 +112,24 @@ body {
         margin-left: 0;
         padding-top: 56px;
     }
+}
+
+.active > .page-link,
+.page-link.active {
+    background-color: #2a4988 !important;
+    border-color: #2a4988 !important;
+    color: white;
+}
+
+.page-link {
+    color: #2a4988;
+}
+
+.text-bg-primary {
+    background-color: #2a4988 !important;
+}
+
+.siaga {
+    color: #2a4988 !important;
+    font-weight: bold;
 }

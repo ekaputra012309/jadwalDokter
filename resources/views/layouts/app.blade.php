@@ -16,6 +16,12 @@
     {{-- select2 --}}
     <link href="{{ asset('select2/css/select2.min.css') }}" rel="stylesheet" />
     <script src="{{ asset('select2/js/select2.min.js') }}"></script>
+    {{-- flatpick --}}
+    <link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet" />
+    <script src="{{ asset('js/flatpickr.min.js') }}"></script>
+    {{-- grid style --}}
+    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+
     <style>
         .btn-primary {
             background-color: #2a4988 !important;
@@ -40,6 +46,10 @@
 
     {{-- toggle sidebar --}}
     <script>
+        console.log("flatpickr:", typeof flatpickr); // should output "function"
+    </script>
+
+    <script>
         $(document).ready(function() {
             $('#closeSidebar').on('click', function() {
                 $('#sidebar').removeClass('show');
@@ -57,8 +67,8 @@
     {{-- Toast notif from controller --}}
     @if (session('toast'))
         <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-            <div class="toast align-items-center text-white bg-{{ session('toast.type') }} border-0 show" role="alert"
-                aria-live="assertive" aria-atomic="true">
+            <div class="toast align-items-center text-white bg-{{ session('toast.type') }} border-0 show"
+                role="alert" aria-live="assertive" aria-atomic="true">
                 <div class="d-flex">
                     <div class="toast-body">
                         {{ session('toast.message') }}
@@ -114,7 +124,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button id="confirmOkBtn" type="button" class="btn btn-danger">Yes, Delete</button>
+                    <button id="confirmOkBtn" type="button" class="btn btn-danger">Yes</button>
                 </div>
             </div>
         </div>

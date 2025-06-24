@@ -13,7 +13,7 @@ class HariSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('hari')->insert([
+        DB::table('haris')->insert([
             [
                 'nama_hari' => 'Senin',
                 'created_at' => now(),

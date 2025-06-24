@@ -20,4 +20,9 @@ class Poliklinik extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function dokters()
+    {
+        return $this->hasMany(Dokter::class, 'poli_id'); // or 'poliklinik_id' if that's your foreign key
+    }
 }

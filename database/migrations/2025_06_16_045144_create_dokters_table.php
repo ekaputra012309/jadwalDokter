@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('keterangan')->nullable();
             $table->unsignedBigInteger('poli_id');
             $table->unsignedBigInteger('user_id');
+            $table->enum('status', ['0', '1'])->default('1')->comment('0 = nonaktif, 1 = aktif');
     
             $table->timestamps();
             $table->foreign('poli_id')->references('id')->on('polikliniks');

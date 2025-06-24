@@ -14,16 +14,22 @@ class Dokter extends Model
         'nama_dokter',
         'poli_id',
         'keterangan',
+        'status',
         'user_id',
     ];
 
     public function poli(): BelongsTo
     {
-        return $this->belongsTo(Poliklinik::class);
+        return $this->belongsTo(Poliklinik::class, 'poli_id');
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function jadwals()
+    {
+        return $this->hasMany(JadwalDetail::class);
     }
 }

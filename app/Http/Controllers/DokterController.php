@@ -6,6 +6,7 @@ use App\Models\Dokter;
 use App\Models\Poliklinik;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
+use Carbon\Carbon;
 
 class DokterController extends Controller
 {
@@ -37,10 +38,22 @@ class DokterController extends Controller
                 ->addColumn('poli.nama_poli', function ($row) {
                     return $row->poli->nama_poli ?? '-';
                 })
-                ->rawColumns(['checkbox'])
+                ->addColumn('status', function ($row) {
+                    if ($row->status == '1') {
+                        return '<span class="badge bg-success">Aktif</span>';
+                    } else {
+                        return '<span class="badge bg-danger">Nonaktif</span>';
+                    }
+                })
+                ->addColumn('status_raw', function ($row) {
+                    return $row->status; // raw value, not HTML
+                })
+                ->rawColumns(['checkbox', 'status', 'status_raw'])
                 ->make(true);
         }
     }
+
+    
 
     /**
      * Show the form for creating a new resource.
@@ -114,4 +127,28 @@ class DokterController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    public function toggleStatus($id, Request $request)
+    {
+        $dokter = Dokter::findOrFail($id);
+        $dokter->status = $request->status;
+        $dokter->save();
+
+        return response()->json(['success' => true]);
+    }
+
+    public function addJadwal(Dokter $dokter)
+    {
+        $poli = Poliklinik::all();
+        $data = array(
+            'title' => 'Jadwal',
+            'datapoli' => $poli,
+            'dokter' => $dokter,
+        );
+        return view('dokter.jadwal', $data);
+    }
+
+   
+
+    
 }

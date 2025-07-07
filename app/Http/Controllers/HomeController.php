@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\JadwalHeader;
+use App\Models\User;
 use Carbon\Carbon;
 
 class HomeController extends Controller
@@ -20,5 +21,13 @@ class HomeController extends Controller
         ->get();
 
         return view('auth.home', compact('headers', 'today'));
+    }
+
+    public function editProfile()
+    {
+        $data = array(
+            'title' => 'Profile',
+        );
+        return view('auth.profile', $data);
     }
 }

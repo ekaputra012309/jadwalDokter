@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
     <div class="container-fluid">
         <!-- Sidebar toggle on mobile -->
-        <button class="btn btn-outline-secondary d-md-none" id="toggleSidebar">
+        <button class="btn btn-outline-secondary d-lg-none" id="toggleSidebar">
             <i class="fas fa-bars"></i>
         </button>
 
@@ -17,7 +17,8 @@
                     {{ auth()->user()->name }} <i class="fas fa-user"></i>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                    <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i
+                                class="fas fa-user-circle me-2"></i>Profile</a></li>
                     <li><a class="dropdown-item" href="#"><i class="fas fa-cogs me-2"></i>Settings</a></li>
                     <li>
                         <form method="POST" action="{{ route('logout') }}">

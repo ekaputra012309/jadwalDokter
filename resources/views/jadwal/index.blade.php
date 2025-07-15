@@ -88,7 +88,7 @@
 
             // Add
             $('#add-btn').on('click', function() {
-                window.location.href = `/jadwal/create`;
+                window.location.href = "{{ route('jadwal.create') }}";
             });
 
             // Edit
@@ -99,7 +99,7 @@
                     return;
                 }
                 let id = selected.val();
-                window.location.href = `/jadwal/${id}/edit`;
+                window.location.href = "{{ url('jadwal') }}/" + id + "/edit";
             });
 
             // Delete
@@ -116,7 +116,7 @@
 
                 confirmModal('Are you sure you want to delete selected jadwal?', function() {
                     $.ajax({
-                        url: '/jadwal/delete-multiple',
+                        url: "{{ route('deleteJadwal') }}",
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',

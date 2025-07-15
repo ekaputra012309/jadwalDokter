@@ -22,17 +22,24 @@
             z-index: 0;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 100%;
+        .bg-overlay-inside {
+            position: absolute;
+            inset: 0;
             background: url('{{ asset('img/banner.jpg') }}') no-repeat center center;
             background-size: cover;
             opacity: 0.2;
-            z-index: -1;
+            z-index: 0;
+        }
+
+        .capture>*:not(.bg-overlay-inside) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .capture {
+            padding: 32px;
+            background-color: white;
+            /* optional, to prevent transparency */
         }
 
         .form-signin {
@@ -41,7 +48,7 @@
         }
 
         .mt-navbar {
-            margin-top: 70px;
+            margin-top: 55px;
             /* adjust based on your navbar height */
         }
 
@@ -79,6 +86,8 @@
             border-color: #2a4988 !important;
         }
     </style>
+    @stack('styles')
+
 </head>
 
 <body class="d-flex flex-column">
@@ -92,7 +101,9 @@
 
             <!-- Right side navbar (user + dark mode toggle) -->
             <div class="ms-auto d-flex align-items-center gap-2">
-
+                <button id="download-btn" class="btn btn-primary">
+                    <i class="fas fa-download"></i> Download Jadwal as Image
+                </button>
                 <!-- User Dropdown -->
                 <div class="dropdown">
                     <!-- Using a link instead of a button -->
@@ -110,13 +121,14 @@
         </div>
     </nav>
     <div class="content-wrapper mt-navbar">
-        <div class="container-fluid">
+        <div class="container-fluid p-0">
             @yield('content')
         </div>
     </div>
 
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     @if (session('toast'))
         <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
@@ -142,6 +154,32 @@
             }
         });
     </script>
+    <script>
+        document.getElementById('download-btn')?.addEventListener('click', function() {
+            const captureElement = document.querySelector('.capture');
+
+            if (!captureElement) {
+                alert('Elemen dengan class .capture tidak ditemukan.');
+                return;
+            }
+
+            html2canvas(document.querySelector('.capture'), {
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                const today = new Date();
+                const formattedDate = today.toISOString().split('T')[0];
+                link.download = `jadwal-dokter-${formattedDate}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+
+        });
+    </script>
+
+    <!-- Add this at the very bottom, before </body> -->
+    @stack('scripts')
 
 </body>
 

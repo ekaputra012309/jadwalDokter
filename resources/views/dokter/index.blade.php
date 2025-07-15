@@ -109,7 +109,7 @@
 
             // Add
             $('#add-btn').on('click', function() {
-                window.location.href = `/dokter/create`;
+                window.location.href = "{{ route('dokter.create') }}";
             });
 
             // Edit
@@ -120,7 +120,7 @@
                     return;
                 }
                 let id = selected.val();
-                window.location.href = `/dokter/${id}/edit`;
+                window.location.href = "{{ url('dokter') }}/" + id + "/edit";
             });
 
             // Delete
@@ -137,7 +137,7 @@
 
                 confirmModal('Are you sure you want to delete selected dokter?', function() {
                     $.ajax({
-                        url: '/dokter/delete-multiple',
+                        url: "{{ route('deleteDokter') }}",
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',
@@ -164,7 +164,7 @@
 
             confirmModal('Yakin ingin mengubah status dokter ini?', function() {
                 $.ajax({
-                    url: `/dokters/${id}/toggle-status`,
+                    url: "{{ url('dokters') }}/" + id + "/toggle-status";
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',

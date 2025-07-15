@@ -88,7 +88,7 @@
 
             // Add
             $('#add-btn').on('click', function() {
-                window.location.href = `/poliklinik/create`;
+                window.location.href = "{{ route('poliklinik.create') }}";
             });
 
             // Edit
@@ -99,7 +99,7 @@
                     return;
                 }
                 let id = selected.val();
-                window.location.href = `/poliklinik/${id}/edit`;
+                window.location.href = "{{ url('poliklinik') }}/" + id + "/edit";
             });
 
             // Delete
@@ -116,7 +116,7 @@
 
                 confirmModal('Are you sure you want to delete selected poliklinik?', function() {
                     $.ajax({
-                        url: '/poliklinik/delete-multiple',
+                        url: "{{ route('deletePoliklinik') }}",
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',

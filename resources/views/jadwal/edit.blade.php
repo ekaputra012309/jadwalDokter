@@ -56,6 +56,15 @@
                             <div id="jadwal-container">
                                 @foreach ($jadwal->details as $detail)
                                     <div class="row mb-3 jadwal-item">
+                                        <div class="col-md-1 d-flex align-items-end">
+                                            <span class="btn btn-light btn-sm handle me-1"><i
+                                                    class="fas fa-arrows-alt"></i></span>
+                                            <button type="button" class="btn btn-danger btn-sm btn-remove">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                            <input type="hidden" name="order[]" class="order-input"
+                                                value="{{ $loop->index ?? 0 }}">
+                                        </div>
                                         <div class="col-md-3">
                                             <select name="dokter_id[]" class="form-control dokter-select" required>
                                                 <option value="">Pilih Dokter</option>
@@ -102,11 +111,7 @@
                                                     Praktek</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-1 d-flex align-items-end">
-                                            <button type="button" class="btn btn-danger btn-sm btn-remove">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </div>
+
                                     </div>
                                 @endforeach
                             </div>
@@ -164,6 +169,13 @@
     {{-- Template for new row --}}
     <template id="jadwal-template">
         <div class="row mb-3 jadwal-item">
+            <div class="col-md-1 d-flex align-items-end">
+                <span class="btn btn-light btn-sm handle me-1"><i class="fas fa-arrows-alt"></i></span>
+                <button type="button" class="btn btn-danger btn-sm btn-remove">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <input type="hidden" name="order[]" class="order-input" value="{{ $loop->index ?? 0 }}">
+            </div>
             <div class="col-md-3">
                 <select name="dokter_id[]" class="form-control dokter-select" required>
                     <option value="">Pilih Dokter</option>
@@ -196,16 +208,23 @@
                     <option value="2">Tidak Praktek</option>
                 </select>
             </div>
-            <div class="col-md-1 d-flex align-items-end">
-                <button type="button" class="btn btn-danger btn-sm btn-remove">
-                    <i class="fas fa-trash"></i>
-                </button>
-            </div>
+
         </div>
     </template>
 @endsection
 
+@push('styles')
+    <style>
+        .dragging {
+            background-color: #e9f5ff !important;
+            opacity: 0.9;
+        }
+    </style>
+@endpush
+
 @push('scripts')
+    <!-- SortableJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
     <script>
         $(document).ready(function() {
             function initFlatpickr($container) {
@@ -255,6 +274,22 @@
                 });
             }
 
+            // Initialize Sortable
+            const sortable = new Sortable(document.getElementById('jadwal-container'), {
+                handle: '.handle',
+                animation: 150,
+                ghostClass: 'dragging', // <- Add this
+                onEnd: function() {
+                    updateOrderInputs();
+                }
+            });
+
+            function updateOrderInputs() {
+                $('#jadwal-container .jadwal-item').each(function(index) {
+                    $(this).find('.order-input').val(index);
+                });
+            }
+
             // Initialize existing fields on load
             $('#jadwal-container .poli-select, #jadwal-container .dokter-select').select2({
                 dropdownParent: $('#form-jadwal-wrapper')
@@ -283,10 +318,12 @@
                 });
                 initFlatpickr($newItem);
                 updatedokterOptions();
+                updateOrderInputs();
             });
 
             $(document).on('click', '.btn-remove', function() {
                 $(this).closest('.jadwal-item').remove();
+                updateOrderInputs();
             });
 
             $(document).on('change', '[name="poli_id[]"], [name="dokter_id[]"]', function() {
@@ -348,6 +385,7 @@
                 });
 
                 updatedokterOptions();
+                updateOrderInputs();
 
                 // Reset and close modal
                 $('#dokter-multi-select').val(null).trigger('change');

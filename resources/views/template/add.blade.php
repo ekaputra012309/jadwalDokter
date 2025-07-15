@@ -121,8 +121,9 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
+        let selectedOrder = [];
 
+        $(document).ready(function() {
             function initFlatpickr($container) {
                 $container.find('.timepicker').flatpickr({
                     enableTime: true,
@@ -236,11 +237,21 @@
                 dropdownParent: $('#dokterModal'),
                 width: '100%',
                 placeholder: "Pilih dokter berdasarkan poli"
+            }).on('select2:select', function(e) {
+                const id = e.params.data.id;
+                if (!selectedOrder.includes(id)) {
+                    selectedOrder.push(id);
+                }
+            }).on('select2:unselect', function(e) {
+                const id = e.params.data.id;
+                selectedOrder = selectedOrder.filter(d => d !== id);
             });
 
             // Add selected dokter(s) to the form
             $('#btn-add-dokter').on('click', function() {
-                const selectedDokter = $('#dokter-multi-select').select2('data');
+                const selectedData = $('#dokter-multi-select').select2('data');
+                const selectedDokter = selectedOrder.map(id => selectedData.find(d => d.id == id)).filter(
+                    Boolean);
 
                 if (selectedDokter.length === 0) {
                     showToast('Silakan pilih minimal satu dokter.', 'danger');
@@ -286,6 +297,7 @@
                 // Clear and close modal
                 $('#dokter-multi-select').val(null).trigger('change');
                 $('#dokterModal').modal('hide');
+                selectedOrder = [];
             });
 
         });

@@ -28,6 +28,7 @@ return new class extends Migration
             $table->foreignId('poli_id')->constrained('polikliniks')->onDelete('cascade');
             $table->time('mulai')->nullable();
             $table->time('selesai')->nullable();
+            $table->integer('order')->default(0);
             $table->enum('info', ['0', '1', '2', '3'])->default('0')->comment('0 = Praktek, 1 = Perjanjian, 2 = Tidak Praktek, 3 = Hide');
             $table->timestamps();
         });

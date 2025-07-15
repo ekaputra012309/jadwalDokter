@@ -16,22 +16,24 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
     // Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
     Route::resource('poliklinik', PoliklinikController::class);
-    Route::post('/poliklinik/delete-multiple', [PoliklinikController::class, 'deleteMultiple']);
+    Route::post('/poliklinik/delete-multiple', [PoliklinikController::class, 'deleteMultiple'])->name('deletePoliklinik');
     Route::get('/polikliniks/data', [PoliklinikController::class, 'getData'])->name('polikliniks.data');
 
     Route::resource('dokter', DokterController::class);
-    Route::post('/dokter/delete-multiple', [DokterController::class, 'deleteMultiple']);
+    Route::post('/dokter/delete-multiple', [DokterController::class, 'deleteMultiple'])->name('deleteDokter');
     Route::get('/dokters/data', [DokterController::class, 'getData'])->name('dokters.data');
     Route::post('/dokters/{id}/toggle-status', [DokterController::class, 'toggleStatus']);
 
     Route::resource('jadwal', JadwalController::class);
-    Route::post('/jadwal/delete-multiple', [JadwalController::class, 'deleteJadwal']);
+    Route::post('/jadwal/delete-multiple', [JadwalController::class, 'deleteJadwal'])->name('deleteJadwal');
     Route::get('/jadwals/data', [JadwalController::class, 'getJadwal'])->name('jadwals.data');
 
     Route::resource('template', TemplateController::class);
     Route::get('/templates/data', [TemplateController::class, 'getTemplate'])->name('templates.data');
-    Route::post('/template/delete-multiple', [TemplateController::class, 'deleteTemplate']);
+    Route::post('/template/delete-multiple', [TemplateController::class, 'deleteTemplate'])->name('deleteTemplate');
     Route::get('/template/{id}/load', [TemplateController::class, 'load'])->name('template.load');
+
+    Route::get('/profile', [HomeController::class, 'editProfile'])->name('profile.edit');
 });
 
 Route::get('/login', function () {

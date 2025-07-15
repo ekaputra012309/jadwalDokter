@@ -150,7 +150,7 @@
 
                 confirmModal('Are you sure you want to delete selected jadwal?', function() {
                     $.ajax({
-                        url: '/jadwal/delete-multiple',
+                        url: "{{ route('jadwal.delete-multiple') }}",
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',

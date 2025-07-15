@@ -27,7 +27,8 @@ class JadwalController extends Controller
             $dokterId = $request->dokter_id;
 
             $data = JadwalHeader::with('details', 'user')
-                ->where('template', '0');
+                ->where('template', '0')
+                ->orderBy('tanggal', 'desc');
 
             return DataTables::of($data)
                 ->addColumn('checkbox', function($row){
@@ -140,9 +141,10 @@ class JadwalController extends Controller
         $header->nama_template = $request->nama_template;
         $header->save();
 
-        // delete old details
+        // Delete old details
         $header->details()->delete();
 
+        // Loop and create new details with order
         foreach ($request->dokter_id as $index => $dokterId) {
             $header->details()->create([
                 'dokter_id' => $dokterId,
@@ -150,7 +152,8 @@ class JadwalController extends Controller
                 'mulai' => $request->mulai[$index],
                 'selesai' => $request->selesai[$index],
                 'info' => $request->info[$index],
-                'user_id' => $request->user_id
+                'user_id' => $request->user_id,
+                'order' => $request->order[$index] ?? $index // Default to $index if order not found
             ]);
         }
 

@@ -141,6 +141,8 @@
 
 @push('scripts')
     <script>
+        let selectedOrder = [];
+
         $(document).ready(function() {
 
             function initFlatpickr($container) {
@@ -256,11 +258,21 @@
                 dropdownParent: $('#dokterModal'),
                 width: '100%',
                 placeholder: "Pilih dokter berdasarkan poli"
+            }).on('select2:select', function(e) {
+                const id = e.params.data.id;
+                if (!selectedOrder.includes(id)) {
+                    selectedOrder.push(id);
+                }
+            }).on('select2:unselect', function(e) {
+                const id = e.params.data.id;
+                selectedOrder = selectedOrder.filter(d => d !== id);
             });
 
             // Add selected dokter(s) to the form
             $('#btn-add-dokter').on('click', function() {
-                const selectedDokter = $('#dokter-multi-select').select2('data');
+                const selectedData = $('#dokter-multi-select').select2('data');
+                const selectedDokter = selectedOrder.map(id => selectedData.find(d => d.id == id)).filter(
+                    Boolean);
 
                 if (selectedDokter.length === 0) {
                     showToast('Silakan pilih minimal satu dokter.', 'danger');
@@ -306,7 +318,55 @@
                 // Clear and close modal
                 $('#dokter-multi-select').val(null).trigger('change');
                 $('#dokterModal').modal('hide');
+                selectedOrder = [];
             });
+
+            $('#template').on('change', function() {
+                let templateId = $(this).val();
+                if (!templateId) return;
+
+                const templateLoadUrl = "{{ route('template.load', ['id' => ':id']) }}";
+                let url = templateLoadUrl.replace(':id', templateId);
+
+                $.get(url, function(data) {
+                    $('#form-jadwal-wrapper').show();
+                    $('#jadwal-container').empty(); // Clear existing rows
+
+                    data.details.forEach(function(detail) {
+                        const template = document.getElementById('jadwal-template');
+                        const clone = template.content.cloneNode(true);
+                        const $clone = $(clone);
+
+                        // Set values in clone
+                        $clone.find('select[name="dokter_id[]"]').val(detail.dokter_id);
+                        $clone.find('select[name="poli_id[]"]').val(detail.poli_id);
+                        $clone.find('input[name="mulai[]"]').val(detail.mulai);
+                        $clone.find('input[name="selesai[]"]').val(detail.selesai);
+                        $clone.find('select[name="info[]"]').val(detail.info);
+
+                        // Append to container
+                        $('#jadwal-container').append($clone);
+
+                        const $newItem = $('#jadwal-container .jadwal-item').last();
+                        $newItem.find('.poli-select').select2({
+                            dropdownParent: $('#form-jadwal-wrapper')
+                        });
+                        $newItem.find('.dokter-select').select2({
+                            dropdownParent: $('#form-jadwal-wrapper')
+                        });
+
+                        $newItem.find('.timepicker').flatpickr({
+                            enableTime: true,
+                            noCalendar: true,
+                            dateFormat: "H:i",
+                            time_24hr: true
+                        });
+                    });
+
+                    updateHariOptions();
+                });
+            });
+
 
         });
     </script>

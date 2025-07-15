@@ -83,7 +83,7 @@
 
             // Add
             $('#add-btn').on('click', function() {
-                window.location.href = `/template/create`;
+                window.location.href = "{{ route('template.create') }}";
             });
 
             // Edit
@@ -94,7 +94,7 @@
                     return;
                 }
                 let id = selected.val();
-                window.location.href = `/template/${id}/edit`;
+                window.location.href = "{{ url('template') }}/" + id + "/edit";
             });
 
             // Delete
@@ -111,7 +111,7 @@
 
                 confirmModal('Are you sure you want to delete selected template?', function() {
                     $.ajax({
-                        url: '/template/delete-multiple',
+                        url: "{{ route('deleteTemplate') }}",
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',

@@ -9,8 +9,8 @@
             <h1 class="h3 mb-3 fw-normal text-center">Register</h1>
 
             <div class="form-floating mb-2">
-                <input type="text" name="name" class="form-control" id="floatingName" placeholder="Your name" required>
-                <label for="floatingName">Name</label>
+                <input type="text" name="name" class="form-control" id="floatingName" placeholder="Your fullname" required>
+                <label for="floatingName">Full Name</label>
             </div>
 
             <div class="form-floating mb-2">

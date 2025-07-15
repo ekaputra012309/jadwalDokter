@@ -19,7 +19,7 @@ body {
 }
 
 /* Desktop: Always visible */
-@media (min-width: 768px) {
+@media (min-width: 992px) {
     #sidebar {
         transform: translateX(0) !important;
         display: block !important;
@@ -31,7 +31,7 @@ body {
 }
 
 /* Mobile: Initially hidden offcanvas */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
     #sidebar {
         transform: translateX(-100%);
     }
@@ -107,7 +107,7 @@ body {
 }
 
 /* On Mobile, hide sidebar and adjust content */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
     .content-wrapper {
         margin-left: 0;
         padding-top: 56px;

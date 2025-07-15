@@ -3,7 +3,7 @@
     <div class="p-3">
         <h5 class="text-dark d-flex justify-content-between align-items-center">
             Admin Panel
-            <button class="btn btn-sm d-md-none" id="closeSidebar">
+            <button class="btn btn-sm d-lg-none" id="closeSidebar">
                 <i class="fas fa-times"></i>
             </button>
         </h5>

@@ -12,9 +12,12 @@
     <style>
         html,
         body {
-            height: 100%;
+            height: auto !important;
+            overflow-y: auto !important;
             margin: 0;
             padding: 0;
+            /* overflow: hidden; */
+            /* cegah scroll */
         }
 
         body {
@@ -23,23 +26,38 @@
         }
 
         .bg-overlay-inside {
-            position: absolute;
+            position: fixed;
+            /* biar full layar, ga ikut konten */
             inset: 0;
+            /* top:0; right:0; bottom:0; left:0 */
             background: url('{{ asset('img/banner.jpg') }}') no-repeat center center;
             background-size: cover;
             opacity: 0.2;
             z-index: 0;
         }
 
-        .capture>*:not(.bg-overlay-inside) {
-            position: relative;
-            z-index: 1;
+        .capture {
+            min-height: 100vh;
+            /* instead of fixed height */
+            overflow-y: visible;
+            /* allow vertical scroll */
+            /* tinggi penuh layar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10px;
+            /* tengah vertical di desktop */
         }
 
-        .capture {
-            padding: 32px;
-            background-color: white;
-            /* optional, to prevent transparency */
+        @media (max-width: 768px) {
+            .capture {
+                align-items: flex-start !important;
+                /* konten mulai dari atas */
+                justify-content: flex-start !important;
+                padding: 1rem;
+                overflow-y: auto;
+                /* izinkan scroll vertical */
+            }
         }
 
         .form-signin {
@@ -60,20 +78,20 @@
             font-family: 'Comic Sans MS', 'Comic Sans', cursive;
             color: #2a4988 !important;
             font-weight: bold;
-            font-size: 4rem;
+            font-size: 3.2rem;
         }
 
         .siaga2 {
             font-family: 'Comic Sans MS', 'Comic Sans', cursive;
             color: #2a8870 !important;
             font-weight: bold;
-            font-size: 4rem;
+            font-size: 3.2rem;
         }
 
         .siaga3 {
             color: #2a4988 !important;
             font-weight: bold;
-            font-size: 4rem;
+            font-size: 3.2rem;
         }
 
         .text-primary {
@@ -92,7 +110,7 @@
 
 <body class="d-flex flex-column">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+    {{-- <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
         <div class="container-fluid">
             <!-- Sidebar toggle on mobile -->
             <button class="btn btn-outline-secondary d-md-none" id="toggleSidebar">
@@ -101,7 +119,7 @@
 
             <!-- Right side navbar (user + dark mode toggle) -->
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button id="download-btn" class="btn btn-primary">
+                <button id="download-btn" class="btn btn-primary d-none">
                     <i class="fas fa-download"></i> Download Jadwal as Image
                 </button>
                 <!-- User Dropdown -->
@@ -119,8 +137,8 @@
                 </div>
             </div>
         </div>
-    </nav>
-    <div class="content-wrapper mt-navbar">
+    </nav> --}}
+    <div class="content-wrapper">
         <div class="container-fluid p-0">
             @yield('content')
         </div>

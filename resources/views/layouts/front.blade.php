@@ -9,6 +9,9 @@
     <link href="{{ asset('css/all.min.css') }}" rel="stylesheet">
     {{-- grid style --}}
     <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    {{-- roboto font --}}
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
     <style>
         html,
         body {
@@ -54,7 +57,7 @@
                 align-items: flex-start !important;
                 /* konten mulai dari atas */
                 justify-content: flex-start !important;
-                padding: 1rem;
+                padding: 0 10px;
                 overflow-y: auto;
                 /* izinkan scroll vertical */
             }

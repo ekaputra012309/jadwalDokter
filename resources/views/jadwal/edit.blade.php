@@ -144,7 +144,7 @@
                                 <select id="dokter-multi-select" class="form-control" multiple style="width: 100%">
                                     @foreach ($datapoli as $poli)
                                         <optgroup label="{{ $poli->nama_poli }}">
-                                            @foreach ($datadokter->where('poli_id', $poli->id) as $dokter)
+                                            @foreach ($datadokter->where('poli_id', $poli->id)->where('status', 1) as $dokter)
                                                 <option value="{{ $dokter->id }}"
                                                     data-nama="{{ $dokter->nama_dokter }}"
                                                     data-poli="{{ $poli->id }}">

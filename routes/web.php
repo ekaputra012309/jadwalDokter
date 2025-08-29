@@ -45,7 +45,7 @@ Route::post('/logout', function () {
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return redirect('/')->with('toast', [
+    return redirect('/login')->with('toast', [
         'type' => 'success', // success | danger | warning | info
         'message' => 'You have been logged out successfully.',
     ]);

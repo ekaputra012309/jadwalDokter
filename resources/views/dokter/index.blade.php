@@ -164,7 +164,7 @@
 
             confirmModal('Yakin ingin mengubah status dokter ini?', function() {
                 $.ajax({
-                    url: "{{ url('dokters') }}/" + id + "/toggle-status";
+                    url: "{{ url('dokters') }}/" + id + "/toggle-status",
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',

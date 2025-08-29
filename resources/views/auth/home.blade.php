@@ -60,6 +60,17 @@
                 padding-right: calc(var(--bs-gutter-x) * 0.1) !important;
                 padding-left: calc(var(--bs-gutter-x) * 0.1) !important;
             }
+
+            .text-teal {
+                color: rgb(64, 142, 214) !important;
+            }
+
+            .wrap-indent {
+                display: inline-block;
+                text-indent: -1.5em;
+                padding-left: 1.5em;
+                line-height: 1.4;
+            }
         </style>
     @endpush
 
@@ -132,10 +143,13 @@
                                                     <div>
                                                         <div
                                                             class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
-                                                            {{ $detail->dokter->nama_dokter }}
+                                                            <span class="wrap-indent">
+                                                                {{ $detail->dokter->nama_dokter }}
+                                                            </span>
                                                         </div>
 
-                                                        <div class="text-muted fs-6" style="opacity: 0.7;">
+                                                        <div class="fst-italic fs-6 text-teal fw-bold"
+                                                            style="opacity: 0.7;">
                                                             {{ $detail->dokter->keterangan ?? '' }}
                                                         </div>
                                                     </div>
@@ -186,10 +200,13 @@
                                                     <div>
                                                         <div
                                                             class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
-                                                            {{ $detail->dokter->nama_dokter }}
+                                                            <span class="wrap-indent">
+                                                                {{ $detail->dokter->nama_dokter }}
+                                                            </span>
                                                         </div>
 
-                                                        <div class="text-muted fs-6" style="opacity: 0.7;">
+                                                        <div class="fst-italic fs-6 text-teal fw-bold"
+                                                            style="opacity: 0.7;">
                                                             {{ $detail->dokter->keterangan ?? '' }}
                                                         </div>
                                                     </div>

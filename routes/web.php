@@ -8,8 +8,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\TemplateController;
 
-Route::get('/', [HomeController::class, 'index']);
-Route::get('/v2', [HomeController::class, 'index2']);
+Route::get('/', [HomeController::class, 'index2']);
+Route::get('/v2', [HomeController::class, 'index']);
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {

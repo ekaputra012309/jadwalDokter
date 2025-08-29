@@ -278,7 +278,7 @@
                 <div class="text-center mt-1" style="font-size: 1rem">
                     <h5 class="text-primary">
                         *jadwal sewaktu-waktu dapat berubah, <br>
-                        silahkan hubungi pendaftaran melalui link berikut
+                        silahkan hubungi pendaftaran
                     </h5>
                 </div>
 

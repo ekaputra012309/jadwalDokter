@@ -1,5 +1,5 @@
 <div class="d-flex flex-column justify-content-center align-items-center">
-    <div class="text-center mb-2">
+    <div class="text-center mb-0">
         <img src="{{ asset($clinicPrefix ? 'img/logors2.png' : 'img/logors.png') }}" alt="logo rs">
     </div>
 

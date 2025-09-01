@@ -3,8 +3,16 @@
 @section('title', 'Jadwal')
 
 @section('content')
+    <style>
+        .captureTarget {
+            position: relative;
+            overflow: hidden;
+            width: 770px;
+            margin: auto;
+        }
+    </style>
 
-    <div class="captureTarget" style="position: relative; overflow: visible;">
+    <div class="captureTarget">
         <div class="bg-overlay-inside"></div>
 
         <div class="capture position-relative">

@@ -40,6 +40,24 @@ class HomeController extends Controller
         return view('auth.home2', compact('headers', 'today', 'grouped'));
     }
 
+    public function preview($id)
+    {
+        $today = Carbon::today()->format('Y-m-d');
+
+        $headersQuery = JadwalHeader::with([
+            'details.dokter.poli',
+        ])
+        ->where('template', '0')
+        ->where('id', $id);
+
+        $headers = $headersQuery->get();
+
+        $grouped = collect($headers)->flatMap(fn($h) => $h->details)
+                    ->groupBy('poli.kode_poli');
+
+        return view('auth.preview', compact('headers', 'today', 'grouped'));
+    }
+
     public function editProfile()
     {
         $data = array(

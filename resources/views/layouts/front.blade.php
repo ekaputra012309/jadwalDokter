@@ -29,7 +29,7 @@
         }
 
         .bg-overlay-inside {
-            position: fixed;
+            position: absolute;
             /* biar full layar, ga ikut konten */
             inset: 0;
             /* top:0; right:0; bottom:0; left:0 */
@@ -105,6 +105,73 @@
         .btn-primary {
             background-color: #2a4988 !important;
             border-color: #2a4988 !important;
+        }
+
+        .jadwal-font-wrapper {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        @media (min-width: 1204px) {
+            .jadwal-time-wrapper {
+                width: 300px !important;
+                flex: 0 0 300px !important;
+            }
+
+            span.tidak.fw-bold.text-muted {
+                font-size: 0.8rem !important;
+            }
+
+            .jadwal-font-wrapper .fs-5 {
+                font-size: 1.3rem !important;
+            }
+
+            .jadwal-font-wrapper .fs-4 {
+                font-size: 1.4rem !important;
+            }
+
+            .jadwal-font-wrapper .card-header,
+            .jadwal-font-wrapper .card-body {
+                font-size: inherit;
+            }
+
+            .jadwal-font-wrapper .text-muted {
+                font-size: 1.1rem;
+            }
+
+            .jadwal-font-wrapper .text-end,
+            .jadwal-font-wrapper .text-center {
+                font-size: 1.1rem;
+            }
+        }
+
+        .refresh-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            /* above everything */
+            font-size: 1.5rem;
+        }
+
+        .row>* {
+            padding-right: calc(var(--bs-gutter-x) * 0.1) !important;
+            padding-left: calc(var(--bs-gutter-x) * 0.1) !important;
+        }
+
+        .text-teal {
+            color: rgb(18, 178, 241) !important;
+        }
+
+        .wrap-indent {
+            display: inline-block;
+            text-indent: -1.5em;
+            padding-left: 1.5em;
+            line-height: 1.4;
         }
     </style>
     @stack('styles')

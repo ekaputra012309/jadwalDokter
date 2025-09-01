@@ -29,6 +29,7 @@
                                         <th>Jadwal Praktek</th>
                                         <th>Holiday</th>
                                         <th>Di buat oleh</th>
+                                        <th>Aksi</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -40,6 +41,22 @@
     </div>
 
     <script>
+        function openPreviewWindow(id) {
+            const basePreviewUrl = "{{ url('preview') }}";
+
+            const url = `${basePreviewUrl}/${id}`;
+            const width = 780;
+            const height = 800;
+            const left = (screen.width / 2) - (width / 2);
+            const top = (screen.height / 2) - (height / 2);
+
+            window.open(
+                url,
+                'JadwalPreview',
+                `width=${width},height=${height},top=${top},left=${left},resizable=no,scrollbars=yes`
+            );
+        }
+
         $(document).ready(function() {
             let table = $('#example').DataTable({
                 columnDefs: [{
@@ -70,8 +87,20 @@
                     {
                         data: 'user.name',
                         name: 'user.name'
+                    },
+                    {
+                        data: 'id',
+                        name: 'id',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row, meta) {
+                            return `
+                            <button onclick="openPreviewWindow(${data})" class="btn btn-sm btn-success">
+                                <i class="fas fa-search"></i> Preview
+                            </button>
+                        `;
+                        }
                     }
-
                 ]
             });
 

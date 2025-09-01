@@ -35,6 +35,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/template/{id}/load', [TemplateController::class, 'load'])->name('template.load');
 
     Route::get('/profile', [HomeController::class, 'editProfile'])->name('profile.edit');
+
+    Route::get('/preview/{id?}', [HomeController::class, 'preview'])->name('preview');
 });
 
 Route::get('/login', function () {

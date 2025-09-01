@@ -15,7 +15,7 @@
                     flex: 0 0 300px !important;
                 }
 
-                span.tidak.fw-bold.text-danger {
+                span.tidak.fw-bold.text-muted {
                     font-size: 0.8rem !important;
                 }
 
@@ -94,8 +94,8 @@
                 $titleText = $clinicPrefix ? "$clinicPrefix Clinic" : 'Jadwal Praktek Dokter';
                 $singleColumn = $isHoliday || $isSunday;
 
-                $leftPoli = ['OT', 'PD', 'B', 'N', 'RAD', '-'];
-                $rightPoli = ['JP', 'KO', 'A', 'P', 'U', 'Ak', 'drg'];
+                $leftPoli = ['OT', 'PD', 'B', 'N', 'P'];
+                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'drg', '-'];
 
                 function renderPoli($kodePolis, $grouped)
                 {
@@ -107,94 +107,109 @@
                         $details = $grouped[$kode];
                         $poliName = $details->first()->dokter->poli->nama_poli ?? 'Poli Tidak Diketahui';
 
-                        echo '<div class="card mb-1" style="border-radius: 1rem;">';
-                        echo '<div class="card-header p-1 text-bg-primary text-center fs-4" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">' .
+                        echo '<div class="card mb-0" style="border-radius: 0rem;">';
+                        echo '<div class="card-header p-1 text-bg-primary text-center fs-4" style="border-top-left-radius: 0rem; border-top-right-radius: 0rem;">' .
                             $poliName .
                             '</div>';
 
-                        echo '<div class="card-body p-2">';
+                        echo '<div class="card-body p-2" >';
                         foreach ($details as $detail) {
-                            echo '<div class="d-flex justify-content-between align-items-start mb-1">';
+                            $isWrapped = strlen($detail->dokter->nama_dokter) < 30;
+                            $alignClass = $isWrapped ? 'align-items-center' : 'align-items-start';
+
+                            echo '<div class="d-flex justify-content-between mb-1 ' . $alignClass . '">';
                             echo '<div>';
                             echo '<div class="' . ($detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5') . '">';
                             echo '<span class="wrap-indent">' . $detail->dokter->nama_dokter . '</span>';
                             echo '</div>';
-                            echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7;">' .
+                            echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">' .
                                 ($detail->dokter->keterangan ?? '') .
                                 '</div>';
                             echo '</div>';
 
                             echo '<div class="text-end text-center jadwal-time-wrapper flex-shrink-0">';
+
                             if ($detail->info == 2) {
-                                echo '<span class="tidak fw-bold text-danger">TIDAK PRAKTEK</span>';
+                                // Tidak praktek
+                                echo '<span class="tidak fw-bold text-muted"> - </span>';
                             } elseif ($detail->info == 1) {
+                                // Praktek by appointment
                                 if ($detail->mulai && $detail->selesai) {
-                                    echo '<div>' .
-                                        \Carbon\Carbon::parse($detail->mulai)->format('H:i') .
-                                        ' - ' .
-                                        \Carbon\Carbon::parse($detail->selesai)->format('H:i') .
-                                        '</div>';
-                                    echo '<div>( Perjanjian )</div>';
+                                    $start = \Carbon\Carbon::parse($detail->mulai)->format('H:i');
+                                    $end = \Carbon\Carbon::parse($detail->selesai)->format('H:i');
+                                    $timeDisplay = '';
+
+                                    if ((!$start || $start === '00:00') && (!$end || $end === '00:00')) {
+                                        // Both missing or zero → show nothing
+                                        $timeDisplay = '';
+                                    } elseif ($start && $start !== '00:00' && (!$end || $end === '00:00')) {
+                                        // End missing or zero → show "start - selesai"
+                                        $timeDisplay = $start . ' - selesai';
+                                    } elseif ((!$start || $start === '00:00') && $end && $end !== '00:00') {
+                                        // Start missing or zero → show only end
+                                        $timeDisplay = $end;
+                                    } elseif ($start && $start !== '00:00' && $end && $end !== '00:00') {
+                                        // Both valid
+                                        $timeDisplay = $start . ' - ' . $end;
+                                    }
+
+                                    echo $timeDisplay ? '<div class="fw-bold">' . $timeDisplay . '</div>' : '';
+                                    echo '<div class="fw-bold">( Perjanjian )</div>';
                                 } else {
-                                    echo '<div>Perjanjian</div>';
+                                    echo '<div class="fw-bold">Perjanjian</div>';
                                 }
                             } else {
-                                echo \Carbon\Carbon::parse($detail->mulai)->format('H:i') .
-                                    ' - ' .
-                                    (\Carbon\Carbon::parse($detail->selesai)->format('H:i') ?? 'selesai');
+                                // Normal praktek
+                                $start = $detail->mulai ? \Carbon\Carbon::parse($detail->mulai)->format('H:i') : null;
+                                $end = $detail->selesai ? \Carbon\Carbon::parse($detail->selesai)->format('H:i') : null;
+
+                                $timeDisplay = '';
+
+                                if ((!$start || $start === '00:00') && (!$end || $end === '00:00')) {
+                                    $timeDisplay = '';
+                                } elseif ($start && $start !== '00:00' && (!$end || $end === '00:00')) {
+                                    $timeDisplay = $start . ' - selesai';
+                                } elseif ((!$start || $start === '00:00') && $end && $end !== '00:00') {
+                                    $timeDisplay = $end;
+                                } elseif ($start && $start !== '00:00' && $end && $end !== '00:00') {
+                                    $timeDisplay = $start . ' - ' . $end;
+                                }
+
+                                echo $timeDisplay ? '<div class="fw-bold">' . $timeDisplay . '</div>' : '';
                             }
+
                             echo '</div>'; // End time
                             echo '</div>'; // End d-flex
                         }
-                        echo '</div></div>'; // End card
 
-                        // ✅ Insert WhatsApp box after 'drg' poli
-                        if ($kode === 'drg') {
-                            echo '
-                                <div class="row justify-content-end me-0">
-                                    <div class="col-6">
-                                        <div class="card shadow border-0 mt-2" style="border-radius: 1rem;">
-                                            <div class="card-body text-center p-2">
-                                                <div class="fw-bold text-bg-primary py-1 rounded" style="font-size: 0.9rem;">
-                                                    Hubungi Kami
-                                                </div>
-                                                <a href="https://wa.me/628118996586" target="_blank" style="text-decoration: none;">
-                                                    <div class="d-flex align-items-center mt-2 px-2 py-2 rounded" style="background-color: #25D366;">
-                                                        <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" width="32" height="32" alt="WhatsApp" />
-                                                        <div class="ms-2 text-start text-white">
-                                                            <div class="fw-bold" style="line-height: 1;">PENDAFTARAN</div>
-                                                            <div class="fw-bold" style="line-height: 1;">0811-8996-586</div>
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ';
-                        }
+                        echo '</div></div>'; // End card
                     }
                 }
             @endphp
 
             <div class="d-flex flex-column justify-content-center align-items-center">
+                <div class="text-center mb-2">
+                    <img src="{{ asset('img/logors.png') }}" alt="logo rs">
+                </div>
+
                 <h1 class="fw-bold">
                     @if ($clinicPrefix)
                         <span class="siaga">{{ $clinicPrefix }}</span>
                         <span class="siaga2">Clinic</span>
-                    @else
-                        <span class="siaga3">Jadwal Praktek Dokter</span>
+                        {{-- @else --}}
+                        {{-- <span class="siaga3">Jadwal Praktek Dokter</span> --}}
                     @endif
                 </h1>
 
                 <div class="card text-bg-primary text-white mb-1 {{ $singleColumn ? 'w-100' : '' }}">
-                    <div class="card-body text-center py-3">
-                        <h3 class="m-0">{{ \Carbon\Carbon::parse($today)->translatedFormat('l, d F Y') }}</h3>
+                    <div class="card-body text-center py-1">
+                        <h3 class="m-0"><span class="#">Jadwal Praktek Dokter</span>
+                            {{ \Carbon\Carbon::parse($today)->translatedFormat('l, d F Y') }}</h3>
                     </div>
                 </div>
             </div>
 
-            <div class="jadwal-font-wrapper">
+            <div class="jadwal-font-wrapper mt-0">
                 @if ($grouped->isEmpty())
                     <div class="d-flex justify-content-center align-items-center" style="min-height: 200px;">
                         <button class="btn btn-primary">
@@ -204,7 +219,7 @@
                 @else
                     @if ($singleColumn)
                         {{-- Single-column layout for holiday or Sunday --}}
-                        <div class="row row-cols-1" data-masonry='{"percentPosition": true}'>
+                        <div class="row row-cols-1 mt-4" data-masonry='{"percentPosition": true}'>
                             @foreach ($grouped as $poliId => $details)
                                 @php
                                     $firstDetail = $details->first();
@@ -212,45 +227,80 @@
                                 @endphp
 
                                 <div class="col d-flex justify-content-center">
-                                    <div class="card h-100 overflow-hidden"
+                                    <div class="card h-100 overflow-hidden m-2"
                                         style="border-radius: 1rem; width: 100%; max-width: 700px;">
-                                        <div class="card-header p-1 text-center fw-bold text-primary fs-4">
+                                        <div class="card-header p-2 text-center fw-bold text-primary fs-4">
                                             {{ $poliName }}
                                         </div>
-                                        <div class="card-body p-2 text-bg-primary">
+                                        <div class="card-body p-2 text-bg-primary fs-4">
                                             @foreach ($details as $detail)
-                                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
                                                     <div>
                                                         <div
-                                                            class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
+                                                            class="{{ $detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-4' }}">
                                                             <span class="wrap-indent">
                                                                 {{ $detail->dokter->nama_dokter }}
                                                             </span>
                                                         </div>
 
-                                                        <div class="fst-italic fs-6 text-teal fw-bold"
-                                                            style="opacity: 0.7;">
+                                                        <div class="fst-italic fs-5 text-teal fw-bold"
+                                                            style="opacity: 0.7; padding-left: 1.5rem">
                                                             {{ $detail->dokter->keterangan ?? '' }}
                                                         </div>
                                                     </div>
-                                                    <div class="text-end text-center jadwal-time-wrapper flex-shrink-0">
-
+                                                    <div
+                                                        class="text-end text-center fw-bold jadwal-time-wrapper flex-shrink-0">
                                                         @if ($detail->info == 2)
-                                                            <span class="tidak fw-bold text-danger ">TIDAK PRAKTEK</span>
+                                                            <span class="tidak text-muted"> - EK</span>
                                                         @elseif ($detail->info == 1)
-                                                            @if ($detail->mulai && $detail->selesai)
+                                                            @php
+                                                                $start = $detail->mulai
+                                                                    ? \Carbon\Carbon::parse($detail->mulai)->format(
+                                                                        'H:i',
+                                                                    )
+                                                                    : null;
+                                                                $end = $detail->selesai
+                                                                    ? \Carbon\Carbon::parse($detail->selesai)->format(
+                                                                        'H:i',
+                                                                    )
+                                                                    : null;
+                                                                $isStartValid = $start && $start !== '00:00';
+                                                                $isEndValid = $end && $end !== '00:00';
+                                                            @endphp
+
+                                                            @if ($isStartValid || $isEndValid)
                                                                 <div>
-                                                                    {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }}
-                                                                    -
-                                                                    {{ \Carbon\Carbon::parse($detail->selesai)->format('H:i') }}
+                                                                    {{ $isStartValid ? $start : '' }}
+                                                                    {{ $isStartValid && $isEndValid ? ' - ' : '' }}
+                                                                    {{ $isEndValid ? $end : '' }}
                                                                 </div>
-                                                                <div>( Perjanjian )</div>
-                                                            @else
-                                                                <div>Perjanjian</div>
                                                             @endif
+                                                            <div>( Perjanjian )</div>
                                                         @else
-                                                            {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }} -
-                                                            {{ $detail->selesai ? \Carbon\Carbon::parse($detail->selesai)->format('H:i') : 'selesai' }}
+                                                            @php
+                                                                $start = $detail->mulai
+                                                                    ? \Carbon\Carbon::parse($detail->mulai)->format(
+                                                                        'H:i',
+                                                                    )
+                                                                    : null;
+                                                                $end = $detail->selesai
+                                                                    ? \Carbon\Carbon::parse($detail->selesai)->format(
+                                                                        'H:i',
+                                                                    )
+                                                                    : null;
+                                                                $isStartValid = $start && $start !== '00:00';
+                                                                $isEndValid = $end && $end !== '00:00';
+                                                            @endphp
+
+                                                            @if (!$isStartValid && !$isEndValid)
+                                                                {{-- No time to show --}}
+                                                            @elseif ($isStartValid && !$isEndValid)
+                                                                {{ $start }} - selesai
+                                                            @elseif (!$isStartValid && $isEndValid)
+                                                                {{ $end }}
+                                                            @else
+                                                                {{ $start }} - {{ $end }}
+                                                            @endif
                                                         @endif
                                                     </div>
                                                 </div>
@@ -275,18 +325,21 @@
             </div>
 
             <div class="d-flex flex-column justify-content-center align-items-center">
-                <div class="text-center mt-1" style="font-size: 1rem">
-                    <h5 class="text-primary">
-                        *jadwal sewaktu-waktu dapat berubah, <br>
-                        silahkan hubungi pendaftaran
-                    </h5>
+                <div class="text-center mt-4" style="font-size: 1rem">
+                    <h6 class="text-primary">
+                        Jadwal sewaktu-waktu dapat berubah
+                        Hubungi kami
+                        <span class="btn text-white fw-bold" style="background-color: #25D366;">
+                            PENDAFTARAN <i class="fab fa-whatsapp"></i> 0811-8996-586
+                        </span>
+                    </h6>
                 </div>
 
                 <div class="card shadow text-bg-primary" style="max-width: 100%; border-radius: 1rem;">
                     <div class="card-body d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 px-4 py-3"
                         style="font-size: 1.2rem;">
                         <span class="d-flex align-items-center gap-2">
-                            <i class="fab fa-whatsapp"></i> 0811-8996-581
+                            <i class="fas fa-phone-alt"></i> 021-7972750
                         </span>
                         <span class="d-flex align-items-center gap-2">
                             <i class="fab fa-instagram"></i> @rssiagaraya
@@ -304,5 +357,35 @@
     <button onclick="location.reload();" class="btn btn-primary rounded-circle shadow-lg refresh-btn">
         <i class="fas fa-sync-alt"></i>
     </button>
+
+    <script>
+        const TIMEZONE_OFFSET = 7 * 60 * 60 * 1000; // UTC+7 in ms
+
+        function scheduleRefresh() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const localTime = new Date(utc + TIMEZONE_OFFSET);
+
+            // Set target time to 00:05:00 (UTC+7)
+            const targetTime = new Date(localTime);
+            targetTime.setHours(0, 5, 0, 0); // HH:MM:SS:MS
+
+            if (localTime > targetTime) {
+                // If it's past 00:05 today, set for tomorrow
+                targetTime.setDate(targetTime.getDate() + 1);
+            }
+
+            const timeUntilRefresh = targetTime.getTime() - localTime.getTime();
+
+            console.log("Next auto-refresh in:", timeUntilRefresh / 1000, "seconds");
+
+            setTimeout(() => {
+                location.reload();
+            }, timeUntilRefresh);
+        }
+
+        // Schedule it
+        scheduleRefresh();
+    </script>
 
 @endsection

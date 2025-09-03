@@ -14,7 +14,7 @@
 
     <div class="card text-bg-primary text-white mb-1 {{ $singleColumn ? 'w-100' : '' }}">
         <div class="card-body text-center py-1">
-            <h3 class="m-0"><span class="#">Jadwal Praktek Dokter</span>
+            <h3 class="m-0"><span class="#">Jadwal Praktek Dokter : </span>
                 {{ \Carbon\Carbon::parse($today)->translatedFormat('l, d F Y') }}</h3>
         </div>
     </div>

@@ -31,8 +31,8 @@
                             <div class="col-md-2">
                                 <label for="holiday">Holiday ?</label>
                                 <select name="holiday" class="form-control select2" required>
-                                    <option value="0" {{ $jadwal->tanggal == '0' ? 'selected' : '' }}>Tidak</option>
-                                    <option value="1" {{ $jadwal->tanggal == '1' ? 'selected' : '' }}>Ya</option>
+                                    <option value="0" {{ $jadwal->holiday == '0' ? 'selected' : '' }}>Tidak</option>
+                                    <option value="1" {{ $jadwal->holiday == '1' ? 'selected' : '' }}>Ya</option>
                                 </select>
                             </div>
 

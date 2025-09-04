@@ -16,6 +16,7 @@ class Dokter extends Model
         'keterangan',
         'status',
         'user_id',
+        'foto',
     ];
 
     public function poli(): BelongsTo

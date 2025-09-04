@@ -45,19 +45,32 @@
                             </div>
                             <div class="card-body p-2 text-bg-primary fs-4">
                                 @foreach ($details as $detail)
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <div>
-                                            <div class="{{ $detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-4' }}">
-                                                <span class="wrap-indent">
-                                                    {{ $detail->dokter->nama_dokter }}
-                                                </span>
-                                            </div>
+                                    <div class="d-flex justify-content-between align-items-top mb-3">
+                                        <div class="d-flex align-items-start">
+                                            {{-- ✅ Doctor Photo --}}
+                                            <img src="{{ $detail->dokter->foto && Storage::disk('public')->exists($detail->dokter->foto)
+                                                ? asset('storage/' . $detail->dokter->foto)
+                                                : asset('storage/foto/dokter.png') }}"
+                                                alt="Foto Dokter" width="50" height="50"
+                                                class="rounded-circle me-3" style="object-fit: cover;">
 
-                                            <div class="fst-italic fs-5 text-teal fw-bold"
-                                                style="opacity: 0.7; padding-left: 1.5rem">
-                                                {{ $detail->dokter->keterangan ?? '' }}
+                                            {{-- ✅ Doctor Info --}}
+                                            <div>
+                                                <div
+                                                    class="{{ $detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-4' }}">
+                                                    <span class="wrap-indent">
+                                                        {{ $detail->dokter->nama_dokter }}
+                                                    </span>
+                                                </div>
+
+                                                <div class="fst-italic fs-5 text-teal fw-bold"
+                                                    style="opacity: 0.7; padding-left: 0.25rem">
+                                                    {{ $detail->dokter->keterangan ?? '' }}
+                                                </div>
                                             </div>
                                         </div>
+
+                                        {{-- ✅ Time Info --}}
                                         <div class="text-end text-center fw-bold jadwal-time-wrapper flex-shrink-0">
                                             @if ($detail->info == 2)
                                                 <span class="tidak text-muted"> - EK</span>
@@ -106,6 +119,7 @@
                                         </div>
                                     </div>
                                 @endforeach
+
                             </div>
                         </div>
                     </div>

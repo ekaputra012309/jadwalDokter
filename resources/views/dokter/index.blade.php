@@ -26,6 +26,7 @@
                                 <thead>
                                     <tr>
                                         <th><input type="checkbox" id="select-all"></th>
+                                        <th>Foto</th>
                                         <th>Nama Dokter</th>
                                         <th>Spesialis</th>
                                         <th>Keterangan</th>
@@ -58,6 +59,12 @@
                 columns: [{
                         data: 'checkbox',
                         name: 'checkbox',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'foto',
+                        name: 'foto',
                         orderable: false,
                         searchable: false
                     },

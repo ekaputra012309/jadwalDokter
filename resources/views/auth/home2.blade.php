@@ -45,19 +45,20 @@
                         echo '<div class="card-body p-2" >';
                         foreach ($details as $detail) {
                             $isWrapped = strlen($detail->dokter->nama_dokter) < 30;
-                            $alignClass = $isWrapped ? 'align-items-center' : 'align-items-start';
 
-                            echo '<div class="d-flex justify-content-between mb-1 ' . $alignClass . '">';
+                            echo '<div class="d-flex justify-content-between mb-1 align-items-start">'; // Align top, not center
+
+                            // Left: Doctor Info
                             echo '<div>';
                             echo '<div class="' . ($detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5') . '">';
                             echo '<span class="wrap-indent">' . $detail->dokter->nama_dokter . '</span>';
                             echo '</div>';
-                            echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">' .
-                                ($detail->dokter->keterangan ?? '') .
-                                '</div>';
+                            echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">';
+                            echo $detail->dokter->keterangan ?? '';
+                            echo '</div>';
                             echo '</div>';
 
-                            echo '<div class="text-end text-center jadwal-time-wrapper flex-shrink-0">';
+                            echo '<div class="text-end text-center jadwal-time-wrapper flex-shrink-0" style="padding-top: 0.2rem;">';
 
                             if ($detail->info == 2) {
                                 // Tidak praktek

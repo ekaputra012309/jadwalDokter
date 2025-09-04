@@ -173,6 +173,13 @@
             padding-left: 1.5em;
             line-height: 1.4;
         }
+
+        .doctor-info {
+            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
     </style>
     @stack('styles')
 

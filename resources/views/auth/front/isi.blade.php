@@ -181,7 +181,7 @@
 </div>
 
 <div class="d-flex flex-column justify-content-center align-items-center">
-    <div class="text-center {{ $singleColumn ? 'my-4' : 'mt-4' }}" style="font-size: 1rem">
+    <div class="text-center {{ $singleColumn ? 'my-4' : 'mt-2' }}" style="font-size: 1rem">
         <h6 class="text-primary">
             {{-- @if ($singleColumn) --}}
             <span class="fs-6 fw-bold">Hubungi kami</span>

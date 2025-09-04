@@ -7,6 +7,8 @@ use App\Http\Controllers\DokterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\TemplateController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\PromoController;
 
 Route::get('/', [HomeController::class, 'index2']);
 Route::get('/v2', [HomeController::class, 'index']);
@@ -37,6 +39,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [HomeController::class, 'editProfile'])->name('profile.edit');
 
     Route::get('/preview/{id?}', [HomeController::class, 'preview'])->name('preview');
+
+    Route::resource('user', UserController::class);
+    Route::get('/users/data', [UserController::class, 'getData'])->name('users.data');
+    Route::post('/user/delete-multiple', [UserController::class, 'deleteMultiple'])->name('deleteuser');
+
+    Route::resource('promo', PromoController::class);
 });
 
 Route::get('/login', function () {

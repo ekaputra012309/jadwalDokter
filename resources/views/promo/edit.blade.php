@@ -41,7 +41,7 @@
                         <div class="mb-3">
                             <label class="form-label">Keterangan</label>
                             <input type="text" class="form-control" name="keterangan"
-                                value="{{ $datapromo->keterangan }}" required>
+                                value="{{ $datapromo->keterangan }}">
                         </div>
 
                         <button type="submit" class="btn btn-primary">Simpan Perubahan</button>

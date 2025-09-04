@@ -21,6 +21,7 @@
     <script src="{{ asset('js/flatpickr.min.js') }}"></script>
     {{-- grid style --}}
     <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 
     <style>
         .btn-primary {

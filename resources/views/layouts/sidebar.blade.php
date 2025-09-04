@@ -47,19 +47,39 @@
                     </ul>
                 </div>
             </li>
-            {{-- <li class="nav-item">
-                <a class="nav-link text-dark" data-bs-toggle="collapse" href="#settingsSubmenu" role="button"
-                    aria-expanded="false" aria-controls="settingsSubmenu">
-                    <i class="fas fa-cogs me-2"></i>Settings <i class="fas fa-chevron-down float-end"></i>
+
+            <li class="nav-item">
+                <a class="nav-link text-dark" data-bs-toggle="collapse" href="#slidersSubmenu" role="button"
+                    aria-expanded="false" aria-controls="slidersSubmenu">
+                    <i class="fas fa-table me-1"></i> Sliders <i class="fas fa-chevron-down float-end"></i>
                 </a>
-                <div class="collapse ps-3" id="settingsSubmenu">
+                <div class="collapse ps-3" id="slidersSubmenu">
                     <ul class="nav flex-column">
-                        <li class="nav-item"><a class="nav-link " href="#">General</a></li>
-                        <li class="nav-item"><a class="nav-link " href="#">Security</a></li>
-                        <li class="nav-item"><a class="nav-link " href="#">Notifications</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('promo.index') ? 'active' : '' }}"
+                                href="{{ route('promo.index') }}">Promo</a>
+                        </li>
                     </ul>
                 </div>
-            </li> --}}
+            </li>
+
+            @if (auth()->user()->role_id === 1)
+                <li class="nav-item">
+                    <a class="nav-link text-dark" data-bs-toggle="collapse" href="#settingsSubmenu" role="button"
+                        aria-expanded="false" aria-controls="settingsSubmenu">
+                        <i class="fas fa-cog me-2"></i>Settings <i class="fas fa-chevron-down float-end"></i>
+                    </a>
+                    <div class="collapse ps-3" id="settingsSubmenu">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('user.index') ? 'active' : '' }}"
+                                    href="{{ route('user.index') }}">User Manajemen</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
             <li class="nav-item">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

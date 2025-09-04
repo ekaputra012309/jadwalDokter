@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\SPromo;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 
 class PromoController extends Controller
 {
@@ -56,17 +58,22 @@ class PromoController extends Controller
             return back()->withErrors(['msg' => 'Jumlah gambar dan keterangan tidak sama.']);
         }
 
+        $manager = new ImageManager(new GdDriver());
+
         // ✅ Loop and insert each pair
         foreach ($gambarFiles as $index => $file) {
             // Store the uploaded file
-            $path = $file->store('promos', 'public'); // stored in storage/app/public/promos
+            // Generate unique filename
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();            
+            $image = $manager->read($file)->toJpeg(50); // 50 = 50% quality (for JPEG only)            
+            Storage::disk('public')->put("promos/{$filename}", $image->toString());
 
             // Save to DB
             SPromo::create([
                 'user_id'     => $request->user_id,
                 'tgl_awal'    => $request->tgl_awal,
                 'tgl_akhir'   => $request->tgl_akhir,
-                'gambar'      => $path,
+                'gambar'      => "promos/{$filename}",
                 'keterangan'  => $keteranganList[$index],
             ]);
         }
@@ -100,6 +107,8 @@ class PromoController extends Controller
         $promo->tgl_akhir   = $request->tgl_akhir;
         $promo->keterangan  = $request->keterangan;
 
+        $manager = new ImageManager(new GdDriver());
+
         if ($request->hasFile('gambar')) {
             // Hapus gambar lama
             if ($promo->gambar && Storage::disk('public')->exists($promo->gambar)) {
@@ -107,7 +116,12 @@ class PromoController extends Controller
             }
 
             // Simpan gambar baru
-            $promo->gambar = $request->file('gambar')->store('promos', 'public');
+            $file = $request->file('gambar');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $image = $manager->read($file)->toJpeg(50); // 50 = 50% quality (for JPEG only)            
+            Storage::disk('public')->put("promos/{$filename}", $image->toString());
+
+            $promo->gambar = "promos/{$filename}";
         }
 
         $promo->save();

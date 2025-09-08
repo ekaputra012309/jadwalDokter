@@ -123,6 +123,55 @@
                         </div>
                     </div>
                 @endforeach
+
+                <div class="col d-flex justify-content-center mb-1">
+                    <div class="card h-100 overflow-hidden" style="border-radius: 1rem; width: 83%; max-width: 700px;">
+                        <div class="card-header p-0 text-center fw-bold text-bg-primary fs-5">
+                            TETAP BUKA
+                        </div>
+                        <div class="card-body p-1 px-3 fs-5">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="w-100"> <!-- Ensures full width -->
+                                    <table class="table table-borderless m-0 w-100 fw-bold align-middle p-0">
+                                        <tr>
+                                            <td class="p-0">
+                                                <span class="d-inline-flex align-items-center">
+                                                    <i class="fas fa-circle"
+                                                        style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                    Radiologi
+                                                </span>
+                                            </td>
+                                            <td class="p-0">
+                                                <span class="d-inline-flex align-items-center">
+                                                    <i class="fas fa-circle"
+                                                        style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                    Farmasi
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-0">
+                                                <span class="d-inline-flex align-items-center">
+                                                    <i class="fas fa-circle"
+                                                        style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                    MRI
+                                                </span>
+                                            </td>
+                                            <td class="p-0">
+                                                <span class="d-inline-flex align-items-center">
+                                                    <i class="fas fa-circle"
+                                                        style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                    Laboratorium
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         @else
             {{-- Two-column masonry layout on normal days --}}
@@ -186,9 +235,10 @@
             {{-- @if ($singleColumn) --}}
             <span class="fs-6 fw-bold">Hubungi kami</span>
             <span class="m-1"></span>
-            <span class="btn text-white fw-bold" style="background-color: #25D366; font-size: 11pt">
-                PENDAFTARAN <i class="fab fa-whatsapp"></i> 0811-8996-586 |
-                CUSTOMER CARE <i class="fab fa-whatsapp"></i> 0811-8996-581
+            <span class="btn text-primary fw-bold {{ $singleColumn ? 'mt-1 px-3' : 'p-1' }}"
+                style="background-color: #25D366; font-size: {{ $singleColumn ? '1.12rem' : '11pt' }}">
+                PENDAFTARAN <span style="{{ $singleColumn ? '' : 'font-size: 1.25rem' }}">
+                    <i class="fab fa-whatsapp"></i> 0811-8996-586</span>
             </span>
             {{-- @else --}}
             {{-- <span>Jadwal sewaktu-waktu dapat berubah</span> --}}

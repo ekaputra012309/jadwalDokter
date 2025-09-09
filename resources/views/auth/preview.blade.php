@@ -62,8 +62,8 @@
 
                                 // Left: Doctor Info
                                 echo '<div>';
-                                echo '<div class="' . ($detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5') . '">';
-                                echo '<span class="wrap-indent">' . $detail->dokter->nama_dokter . '</span>';
+                                echo '<div class="' . ($detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-5') . '">';
+                                echo '<span class="wrap-indent" >' . $detail->dokter->nama_dokter . '</span>';
                                 echo '</div>';
                                 echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">';
                                 echo $detail->dokter->keterangan ?? '';
@@ -76,30 +76,30 @@
                                     // Tidak praktek
                                     echo '<span class="tidak fw-bold text-muted"> - </span>';
                                 } elseif ($detail->info == 1) {
-                                    // Praktek by appointment
+                                    $timeDisplay = '';
+
                                     if ($detail->mulai && $detail->selesai) {
                                         $start = \Carbon\Carbon::parse($detail->mulai)->format('H:i');
                                         $end = \Carbon\Carbon::parse($detail->selesai)->format('H:i');
-                                        $timeDisplay = '';
 
-                                        if ((!$start || $start === '00:00') && (!$end || $end === '00:00')) {
-                                            // Both missing or zero → show nothing
-                                            $timeDisplay = '';
-                                        } elseif ($start && $start !== '00:00' && (!$end || $end === '00:00')) {
-                                            // End missing or zero → show "start - selesai"
-                                            $timeDisplay = $start . ' - selesai';
-                                        } elseif ((!$start || $start === '00:00') && $end && $end !== '00:00') {
-                                            // Start missing or zero → show only end
-                                            $timeDisplay = $end;
-                                        } elseif ($start && $start !== '00:00' && $end && $end !== '00:00') {
-                                            // Both valid
-                                            $timeDisplay = $start . ' - ' . $end;
+                                        if ($start !== '00:00' || $end !== '00:00') {
+                                            // Show time only if at least one is not '00:00'
+                                            if ($start !== '00:00' && $end !== '00:00') {
+                                                $timeDisplay = $start . ' - ' . $end;
+                                            } elseif ($start !== '00:00') {
+                                                $timeDisplay = $start . ' - selesai';
+                                            } else {
+                                                $timeDisplay = $end;
+                                            }
                                         }
+                                    }
 
-                                        echo $timeDisplay ? '<div class="fw-bold">' . $timeDisplay . '</div>' : '';
-                                        echo '<div class="fw-bold">( Perjanjian )</div>';
+                                    // Output time if available
+                                    if ($timeDisplay) {
+                                        echo '<div class="fw-bold">' . $timeDisplay . '</div>';
                                     } else {
-                                        echo '<div class="fw-bold">Perjanjian</div>';
+                                        // Always show "Perjanjian"
+                                        echo '<div class="fw-bold"> Perjanjian </div>';
                                     }
                                 } else {
                                     // Normal praktek
@@ -134,7 +134,7 @@
                     }
                 @endphp
 
-                @include('auth.front.isi')
+                @include('auth.front.isi_preview')
 
             </div>
         </div> <!-- .capture -->

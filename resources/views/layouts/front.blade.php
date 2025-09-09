@@ -168,6 +168,7 @@
         }
 
         .wrap-indent {
+            width: 276px;
             display: inline-block;
             text-indent: -1.5em;
             padding-left: 1.5em;

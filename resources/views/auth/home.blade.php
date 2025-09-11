@@ -6,7 +6,7 @@
 
     <div class="d-flex flex-column min-vh-100">
         {{-- slider --}}
-        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+        <div id="carouselExampleControls" class="carousel slide carousel-fade" data-bs-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item active" data-bs-interval="10000">
                     <div class="bg-overlay-inside"></div>

@@ -211,6 +211,12 @@
             background-color: rgba(0, 0, 0, 0.4);
         }
 
+        .carousel-item {
+
+            /* Other Properties */
+            /* transition: transform 0.3s ease-out; */
+            transition: transform 2s ease, opacity .5s ease-out
+        }
 
         .carousel-item .capture {
             position: relative;

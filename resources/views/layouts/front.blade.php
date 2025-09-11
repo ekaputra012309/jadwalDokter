@@ -181,6 +181,46 @@
             flex-direction: column;
             justify-content: center;
         }
+
+        .carousel-bg-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .carousel-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            transform: scale(1.05);
+            /* optional, to prevent blur edge gaps */
+        }
+
+        .carousel-overlay-dark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+
+        .carousel-item .capture {
+            position: relative;
+            z-index: 1;
+        }
+
+        .capture>.d-flex {
+            width: 100%;
+            height: 100%;
+        }
     </style>
     @stack('styles')
 

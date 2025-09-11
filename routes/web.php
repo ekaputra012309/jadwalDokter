@@ -9,6 +9,8 @@ use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PromoController;
+use App\Http\Controllers\InfoController;
+use App\Http\Controllers\SDokterController;
 
 Route::get('/', [HomeController::class, 'index2']);
 Route::get('/v2', [HomeController::class, 'index']);
@@ -45,6 +47,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user/delete-multiple', [UserController::class, 'deleteMultiple'])->name('deleteuser');
 
     Route::resource('promo', PromoController::class);
+    Route::resource('info', InfoController::class);
+    Route::resource('sdokter', SDokterController::class);
 });
 
 Route::get('/login', function () {

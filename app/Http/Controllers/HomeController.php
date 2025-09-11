@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\JadwalHeader;
 use App\Models\User;
+use App\Models\SPromo;
+use App\Models\SInfo;
+use App\Models\SDokter;
 use Carbon\Carbon;
 
 class HomeController extends Controller
@@ -20,7 +23,18 @@ class HomeController extends Controller
         ->where('template', '0') // only non-template if needed
         ->get();
 
-        return view('auth.home', compact('headers', 'today'));
+        $grouped = collect($headers)->flatMap(fn($h) => $h->details)
+                ->groupBy('poli.kode_poli'); // Group by kode_poli instead of ID
+
+        // Get promo images that are valid for today
+        $promos = SPromo::where('tgl_awal', '<=', $today)
+            ->where('tgl_akhir', '>=', $today)
+            ->get();
+
+        $infos = SInfo::all();
+        $dokters = SDokter::all();
+
+        return view('auth.home', compact('headers', 'today', 'grouped', 'promos', 'infos', 'dokters'));
     }
 
     public function index2()

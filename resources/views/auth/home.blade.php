@@ -3,276 +3,261 @@
 @section('title', 'Jadwal')
 
 @section('content')
-    @push('styles')
-        <style>
-            .jadwal-font-wrapper {
-                font-family: 'Roboto', sans-serif;
-            }
 
-            @media (min-width: 1204px) {
-                .jadwal-time-wrapper {
-                    width: 300px !important;
-                    flex: 0 0 300px !important;
-                }
+    <div class="d-flex flex-column min-vh-100">
+        {{-- slider --}}
+        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="10000">
+                    <div class="bg-overlay-inside"></div>
 
-                span.tidak.fw-bold.text-danger {
-                    font-size: 0.8rem !important;
-                }
+                    <div class="capture position-relative">
+                        <div class=" w-100">
+                            @php
+                                $firstHeader = $headers->first();
+                                $isHoliday = $firstHeader?->holiday == 1;
+                                $isSunday = \Carbon\Carbon::parse($today)->isSunday();
 
-                .jadwal-font-wrapper .fs-5 {
-                    font-size: 1.3rem !important;
-                }
+                                if ($isHoliday || ($isHoliday && $isSunday)) {
+                                    $clinicPrefix = 'Holiday';
+                                } elseif ($isSunday) {
+                                    $clinicPrefix = 'Sunday';
+                                } else {
+                                    $clinicPrefix = null;
+                                }
 
-                .jadwal-font-wrapper .fs-4 {
-                    font-size: 1.4rem !important;
-                }
+                                $titleText = $clinicPrefix ? "$clinicPrefix Clinic" : 'Jadwal Praktek Dokter';
+                                $singleColumn = $isHoliday || $isSunday;
 
-                .jadwal-font-wrapper .card-header,
-                .jadwal-font-wrapper .card-body {
-                    font-size: inherit;
-                }
+                                $leftPoli = ['OT', 'PD', 'B', 'N', 'P'];
+                                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'drg', '-'];
 
-                .jadwal-font-wrapper .text-muted {
-                    font-size: 1.1rem;
-                }
+                                function renderPoli($kodePolis, $grouped)
+                                {
+                                    foreach ($kodePolis as $kode) {
+                                        if (!isset($grouped[$kode])) {
+                                            continue;
+                                        }
 
-                .jadwal-font-wrapper .text-end,
-                .jadwal-font-wrapper .text-center {
-                    font-size: 1.1rem;
-                }
-            }
+                                        $details = $grouped[$kode];
+                                        $poliName =
+                                            $details->first()->dokter->poli->nama_poli ?? 'Poli Tidak Diketahui';
 
-            .refresh-btn {
-                position: fixed;
-                bottom: 20px;
-                right: 20px;
-                width: 60px;
-                height: 60px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 1050;
-                /* above everything */
-                font-size: 1.5rem;
-            }
+                                        echo '<div class="card mb-0" style="border-radius: 0rem;">';
+                                        echo '<div class="card-header p-1 text-bg-primary text-center fs-4" style="border-top-left-radius: 0rem; border-top-right-radius: 0rem;">' .
+                                            $poliName .
+                                            '</div>';
 
-            .row>* {
-                padding-right: calc(var(--bs-gutter-x) * 0.1) !important;
-                padding-left: calc(var(--bs-gutter-x) * 0.1) !important;
-            }
+                                        echo '<div class="card-body p-2" >';
+                                        foreach ($details as $detail) {
+                                            $isWrapped = strlen($detail->dokter->nama_dokter) < 25;
 
-            .text-teal {
-                color: rgb(64, 142, 214) !important;
-            }
+                                            echo '<div class="d-flex justify-content-between mb-1 align-items-start">'; // Align top, not center
 
-            .wrap-indent {
-                display: inline-block;
-                text-indent: -1.5em;
-                padding-left: 1.5em;
-                line-height: 1.4;
-            }
-        </style>
-    @endpush
+                                            // Left: Doctor Info
+                                            echo '<div>';
+                                            echo '<div class="' .
+                                                ($detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-5') .
+                                                '">';
+                                            echo '<span class="wrap-indent" >' .
+                                                $detail->dokter->nama_dokter .
+                                                '</span>';
+                                            echo '</div>';
+                                            echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">';
+                                            echo $detail->dokter->keterangan ?? '';
+                                            echo '</div>';
+                                            echo '</div>';
 
-    <div class="bg-overlay-inside"></div>
+                                            echo '<div class="text-end text-center jadwal-time-wrapper flex-shrink-0" style="padding-top: 0.2rem;">';
 
-    <div class="capture position-relative">
-        <div class=" w-100">
-            @php
-                $firstHeader = $headers->first();
-                $isHoliday = $firstHeader?->holiday == 1;
-                $isSunday = \Carbon\Carbon::parse($today)->isSunday();
+                                            if ($detail->info == 2) {
+                                                // Tidak praktek
+                                                echo '<span class="tidak fw-bold text-muted"> - </span>';
+                                            } elseif ($detail->info == 1) {
+                                                $timeDisplay = '';
 
-                if ($isHoliday || ($isHoliday && $isSunday)) {
-                    $clinicPrefix = 'Holiday';
-                } elseif ($isSunday) {
-                    $clinicPrefix = 'Sunday';
-                } else {
-                    $clinicPrefix = null;
-                }
+                                                if ($detail->mulai && $detail->selesai) {
+                                                    $start = \Carbon\Carbon::parse($detail->mulai)->format('H:i');
+                                                    $end = \Carbon\Carbon::parse($detail->selesai)->format('H:i');
 
-                $titleText = $clinicPrefix ? "$clinicPrefix Clinic" : 'Jadwal Praktek Dokter';
-                $singleColumn = $isHoliday || $isSunday;
+                                                    if ($start !== '00:00' || $end !== '00:00') {
+                                                        // Show time only if at least one is not '00:00'
+                                                        if ($start !== '00:00' && $end !== '00:00') {
+                                                            $timeDisplay = $start . ' - ' . $end;
+                                                        } elseif ($start !== '00:00') {
+                                                            $timeDisplay = $start . ' - selesai';
+                                                        } else {
+                                                            $timeDisplay = $end;
+                                                        }
+                                                    }
+                                                }
 
-                $grouped = collect($headers)->flatMap(fn($h) => $h->details)->groupBy('poli_id');
-            @endphp
+                                                // Output time if available
+                                                if ($timeDisplay) {
+                                                    echo '<div class="fw-bold">' . $timeDisplay . '</div>';
+                                                } else {
+                                                    // Always show "Perjanjian"
+                                                    echo '<div class="fw-bold"> Perjanjian </div>';
+                                                }
+                                            } else {
+                                                // Normal praktek
+                                                $start = $detail->mulai
+                                                    ? \Carbon\Carbon::parse($detail->mulai)->format('H:i')
+                                                    : null;
+                                                $end = $detail->selesai
+                                                    ? \Carbon\Carbon::parse($detail->selesai)->format('H:i')
+                                                    : null;
 
-            <div class="d-flex flex-column justify-content-center align-items-center">
-                <h1 class="fw-bold">
-                    @if ($clinicPrefix)
-                        <span class="siaga">{{ $clinicPrefix }}</span>
-                        <span class="siaga2">Clinic</span>
-                    @else
-                        <span class="siaga3">Jadwal Praktek Dokter</span>
-                    @endif
-                </h1>
+                                                $timeDisplay = '';
 
-                <div class="card text-bg-primary text-white mb-1 {{ $singleColumn ? 'w-100' : '' }}">
-                    <div class="card-body text-center py-3">
-                        <h3 class="m-0">{{ \Carbon\Carbon::parse($today)->translatedFormat('l, d F Y') }}</h3>
-                    </div>
-                </div>
-            </div>
+                                                if ((!$start || $start === '00:00') && (!$end || $end === '00:00')) {
+                                                    $timeDisplay = '';
+                                                } elseif ($start && $start !== '00:00' && (!$end || $end === '00:00')) {
+                                                    $timeDisplay = $start . ' - selesai';
+                                                } elseif ((!$start || $start === '00:00') && $end && $end !== '00:00') {
+                                                    $timeDisplay = $end;
+                                                } elseif ($start && $start !== '00:00' && $end && $end !== '00:00') {
+                                                    $timeDisplay = $start . ' - ' . $end;
+                                                }
 
-            <div class="jadwal-font-wrapper">
-                @if ($grouped->isEmpty())
-                    <div class="d-flex justify-content-center align-items-center" style="min-height: 200px;">
-                        <button class="btn btn-primary">
-                            <h1 class="text-white">Jadwal belum tersedia di sistem</h1>
-                        </button>
-                    </div>
-                @else
-                    @if ($singleColumn)
-                        {{-- Single-column layout for holiday or Sunday --}}
-                        <div class="row row-cols-1" data-masonry='{"percentPosition": true}'>
-                            @foreach ($grouped as $poliId => $details)
-                                @php
-                                    $firstDetail = $details->first();
-                                    $poliName = $firstDetail?->dokter?->poli?->nama_poli ?? 'Poli Tidak Diketahui';
-                                @endphp
+                                                echo $timeDisplay
+                                                    ? '<div class="fw-bold">' . $timeDisplay . '</div>'
+                                                    : '';
+                                            }
 
-                                <div class="col d-flex justify-content-center">
-                                    <div class="card h-100 overflow-hidden"
-                                        style="border-radius: 1rem; width: 100%; max-width: 700px;">
-                                        <div class="card-header p-1 text-center fw-bold text-primary fs-4">
-                                            {{ $poliName }}
-                                        </div>
-                                        <div class="card-body p-2 text-bg-primary">
-                                            @foreach ($details as $detail)
-                                                <div class="d-flex justify-content-between align-items-start mb-1">
-                                                    <div>
-                                                        <div
-                                                            class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
-                                                            <span class="wrap-indent">
-                                                                {{ $detail->dokter->nama_dokter }}
-                                                            </span>
-                                                        </div>
+                                            echo '</div>'; // End time
+                                            echo '</div>'; // End d-flex
+                                        }
 
-                                                        <div class="fst-italic fs-6 text-teal fw-bold"
-                                                            style="opacity: 0.7;">
-                                                            {{ $detail->dokter->keterangan ?? '' }}
-                                                        </div>
-                                                    </div>
-                                                    <div class="text-end text-center jadwal-time-wrapper flex-shrink-0">
+                                        echo '</div></div>'; // End card
+                                    }
+                                }
+                            @endphp
 
-                                                        @if ($detail->info == 2)
-                                                            <span class="tidak fw-bold text-danger ">TIDAK PRAKTEK</span>
-                                                        @elseif ($detail->info == 1)
-                                                            @if ($detail->mulai && $detail->selesai)
-                                                                <div>
-                                                                    {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }}
-                                                                    -
-                                                                    {{ \Carbon\Carbon::parse($detail->selesai)->format('H:i') }}
-                                                                </div>
-                                                                <div>( Perjanjian )</div>
-                                                            @else
-                                                                <div>Perjanjian</div>
-                                                            @endif
-                                                        @else
-                                                            {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }} -
-                                                            {{ $detail->selesai ? \Carbon\Carbon::parse($detail->selesai)->format('H:i') : 'selesai' }}
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
+                            @include('auth.front.isi')
+
                         </div>
-                    @else
-                        {{-- Two-column masonry layout on normal days --}}
-                        <div class="row row-cols-1 row-cols-md-2 g-3" data-masonry='{"percentPosition": true}'>
-                            @foreach ($grouped as $poliId => $details)
-                                @php
-                                    $firstDetail = $details->first();
-                                    $poliName = $firstDetail?->dokter?->poli?->nama_poli ?? 'Poli Tidak Diketahui';
-                                @endphp
+                    </div> <!-- .capture -->
+                </div>
+                {{-- slider dokter --}}
+                {{-- Additional slides: Promo images --}}
+                @foreach ($dokters as $dokter)
+                    <div class="carousel-item">
+                        <div class="position-relative overflow-hidden">
 
-                                <div class="col">
-                                    <div class="card h-100 overflow-hidden" style="border-radius: 1rem;">
-                                        <div class="card-header p-1 text-bg-primary text-center fs-4">
-                                            {{ $poliName }}
-                                        </div>
-                                        <div class="card-body p-2">
-                                            @foreach ($details as $detail)
-                                                <div class="d-flex justify-content-between align-items-start mb-1">
-                                                    <div>
-                                                        <div
-                                                            class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
-                                                            <span class="wrap-indent">
-                                                                {{ $detail->dokter->nama_dokter }}
-                                                            </span>
-                                                        </div>
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $dokter->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
 
-                                                        <div class="fst-italic fs-6 text-teal fw-bold"
-                                                            style="opacity: 0.7;">
-                                                            {{ $detail->dokter->keterangan ?? '' }}
-                                                        </div>
-                                                    </div>
-                                                    <div class="text-end text-center jadwal-time-wrapper flex-shrink-0">
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $dokter->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="dokter">
+                            </div>
 
-                                                        @if ($detail->info == 2)
-                                                            <span class="tidak fw-bold text-danger ">TIDAK PRAKTEK</span>
-                                                        @elseif ($detail->info == 1)
-                                                            @if ($detail->mulai && $detail->selesai)
-                                                                <div>
-                                                                    {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }}
-                                                                    -
-                                                                    {{ \Carbon\Carbon::parse($detail->selesai)->format('H:i') }}
-                                                                </div>
-                                                                <div>( Perjanjian )</div>
-                                                            @else
-                                                                <div>Perjanjian</div>
-                                                            @endif
-                                                        @else
-                                                            {{ \Carbon\Carbon::parse($detail->mulai)->format('H:i') }} -
-                                                            {{ $detail->selesai ? \Carbon\Carbon::parse($detail->selesai)->format('H:i') : 'selesai' }}
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
                         </div>
-                    @endif
-                @endif
-            </div>
-
-            <div class="d-flex flex-column justify-content-center align-items-center">
-                <div class="text-center mt-1" style="font-size: 1rem">
-                    <h5 class="text-primary">
-                        *jadwal sewaktu-waktu dapat berubah, <br>
-                        silahkan hubungi pendaftaran melalui link berikut <br>
-                        <button class="btn btn-primary mt-1 text-white" style="padding-left: 2rem; padding-right: 2rem;">
-                            <span style="font-size: 1.5rem">http://s.id/Jadwalhariini</span>
-                        </button>
-                    </h5>
-                </div>
-
-                <div class="card shadow text-bg-primary" style="max-width: 100%; border-radius: 1rem;">
-                    <div class="card-body d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 px-4 py-3"
-                        style="font-size: 1.2rem;">
-                        <span class="d-flex align-items-center gap-2">
-                            <i class="fab fa-whatsapp"></i> 0811-8996-581
-                        </span>
-                        <span class="d-flex align-items-center gap-2">
-                            <i class="fab fa-instagram"></i> @rssiagaraya
-                        </span>
-                        <span class="d-flex align-items-center gap-2">
-                            <i class="fab fa-edge"></i> www.rsorthopedisiagaraya.co.id
-                        </span>
                     </div>
-                </div>
+                @endforeach
+
+                {{-- Additional slides: Promo images --}}
+                @foreach ($promos as $promo)
+                    <div class="carousel-item">
+                        <div class="position-relative overflow-hidden">
+
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $promo->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
+
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $promo->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="Promo">
+                            </div>
+
+                        </div>
+                    </div>
+                @endforeach
+
+                {{-- Additional slides: Promo images --}}
+                @foreach ($infos as $info)
+                    <div class="carousel-item">
+                        <div class="position-relative overflow-hidden">
+
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $info->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
+
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $info->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="info">
+                            </div>
+
+                        </div>
+                    </div>
+                @endforeach
+
             </div>
         </div>
-    </div> <!-- .capture -->
+        {{-- end slider --}}
+    </div>
 
     <!-- Floating Refresh Button -->
     <button onclick="location.reload();" class="btn btn-primary rounded-circle shadow-lg refresh-btn">
         <i class="fas fa-sync-alt"></i>
     </button>
+
+    <script>
+        const carousel = document.querySelector('#carouselExampleControls');
+        const carouselInstance = new bootstrap.Carousel(carousel, {
+            interval: 5000, // fallback for slides without custom interval
+            ride: 'carousel'
+        });
+    </script>
+
+    <script>
+        const TIMEZONE_OFFSET = 7 * 60 * 60 * 1000; // UTC+7 in ms
+
+        function scheduleRefresh() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const localTime = new Date(utc + TIMEZONE_OFFSET);
+
+            // Set target time to 00:05:00 (UTC+7)
+            const targetTime = new Date(localTime);
+            targetTime.setHours(0, 5, 0, 0); // HH:MM:SS:MS
+
+            if (localTime > targetTime) {
+                // If it's past 00:05 today, set for tomorrow
+                targetTime.setDate(targetTime.getDate() + 1);
+            }
+
+            const timeUntilRefresh = targetTime.getTime() - localTime.getTime();
+
+            console.log("Next auto-refresh in:", timeUntilRefresh / 1000, "seconds");
+
+            setTimeout(() => {
+                location.reload();
+            }, timeUntilRefresh);
+        }
+
+        // Schedule it
+        scheduleRefresh();
+    </script>
 
 @endsection

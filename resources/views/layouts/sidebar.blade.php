@@ -60,6 +60,14 @@
                                 <a class="nav-link {{ request()->routeIs('promo.index') ? 'active' : '' }}"
                                     href="{{ route('promo.index') }}">Promo</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('info.index') ? 'active' : '' }}"
+                                    href="{{ route('info.index') }}">Info</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('sdokter.index') ? 'active' : '' }}"
+                                    href="{{ route('sdokter.index') }}">Dokter</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

@@ -29,7 +29,7 @@ return new class extends Migration
         Schema::create('s_infos', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('kategori_id')->default(13);
+            $table->unsignedBigInteger('kategori_id')->default(1);
             $table->string('gambar'); // Store image file path
             $table->string('keterangan')->nullable();
             $table->timestamps();

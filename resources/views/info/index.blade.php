@@ -1,0 +1,113 @@
+@extends('layouts.app')
+
+@section('title', $title)
+
+@section('content')
+    <h2>{{ $title }}</h2>
+    <!-- New Row for DataTable -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 d-none d-md-block">Slider {{ $title }}</h5>
+                    <div>
+                        <button id="add-btn" class="btn btn-sm btn-success" title="Add">Add <i
+                                class="fas fa-plus"></i></button>
+                        {{-- <button id="edit-btn" class="btn btn-sm btn-primary ms-2" title="Edit">Edit <i
+                                class="fas fa-edit"></i></button> --}}
+                        {{-- <button id="delete-btn" class="btn btn-sm btn-danger ms-2" title="Delete">Hapus <i
+                                class="fas fa-trash-alt"></i></button> --}}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row" id="info-grid" data-masonry='{"percentPosition": true }'>
+                        @forelse($infos as $info)
+                            <div class="col-sm-3 col-lg-3 mb-4">
+                                <div class="card">
+                                    <img src="{{ asset('storage/' . $info->gambar) }}" class="card-img-top" alt="info Image"
+                                        style="height: 30%">
+
+                                    <div class="card-body">
+                                        <h5 class="card-title d-flex justify-content-between align-items-center">
+                                            <span>Detail Info</span>
+                                            <span>
+                                                <button class="btn btn-sm btn-outline-primary edit-btn"
+                                                    data-id="{{ $info->id }}" title="Edit">
+                                                    <i class="fas fa-pen"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger delete-btn"
+                                                    data-id="{{ $info->id }}" title="Delete">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </span>
+                                        </h5>
+                                        <p class="card-text">
+                                            @if (!empty($info->keterangan))
+                                                *{{ $info->keterangan }}
+                                            @endif
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-muted">Tidak ada info tersedia.</p>
+                        @endforelse
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Add
+            $('#add-btn').on('click', function() {
+                window.location.href = "{{ route('info.create') }}";
+            });
+
+            $('.edit-btn').on('click', function() {
+                let id = $(this).data('id');
+                window.location.href = "{{ url('info') }}/" + id + "/edit";
+            });
+
+            // Delete
+            $('.delete-btn').on('click', function() {
+                let id = $(this).data('id');
+
+                confirmModal('Are you sure you want to delete this info?', function() {
+                    $.ajax({
+                        url: "{{ url('info') }}/" + id, // ✅ use the ID in the URL
+                        type: 'POST', // still POST
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            _method: 'DELETE' // ✅ override to DELETE
+                        },
+                        success: function(res) {
+                            // If using DataTables:
+                            if (typeof table !== 'undefined') {
+                                table.ajax.reload(null, false);
+                            } else {
+                                location.reload();
+                            }
+                            showToast('info deleted successfully!', 'success');
+                        },
+                        error: function() {
+                            alert('Failed to delete. Please try again.');
+                        }
+                    });
+                });
+            });
+
+            // Ensure Masonry triggers after all images are fully loaded
+            let $grid = $('#info-grid');
+
+            $grid.imagesLoaded(function() {
+                $grid.masonry({
+                    itemSelector: '.col-sm-3',
+                    percentPosition: true
+                });
+            });
+        });
+    </script>
+@endsection

@@ -47,7 +47,7 @@
                                 </div>
                                 <div class="card-body px-3 fs-5 ">
                                     @foreach ($details as $detail)
-                                        <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex justify-content-between align-items-top">
                                             <div class="d-flex align-items-center">
                                                 {{-- ✅ Doctor Photo --}}
                                                 {{-- <img src="{{ $detail->dokter->foto && Storage::disk('public')->exists($detail->dokter->foto)
@@ -60,20 +60,22 @@
                                                 <div class="d-flex flex-column justify-content-center">
                                                     <div
                                                         class="{{ $detail->info == 2 ? 'text-muted fs-6' : 'fw-bold fs-5' }}">
-                                                        <span class="wrap-indent">
+                                                        {{-- <span class="wrap-indent"> --}}
+                                                        <span>
                                                             {{ $detail->dokter->nama_dokter }}
                                                         </span>
                                                     </div>
 
                                                     <div class="fst-italic fs-6 text-teal fw-bold"
-                                                        style="opacity: 0.7; padding-left: 0.25rem">
+                                                        style="opacity: 0.7; padding-left: 1.5rem">
                                                         {{ $detail->dokter->keterangan ?? '' }}
                                                     </div>
                                                 </div>
                                             </div>
 
                                             {{-- ✅ Time Info --}}
-                                            <div class="text-end text-center fw-bold jadwal-time-wrapper flex-shrink-0">
+                                            <div class="text-end text-center fw-bold jadwal-time-wrapper flex-shrink-0"
+                                                style="padding-top: 2px">
                                                 @if ($detail->info == 2)
                                                     <span class="tidak text-muted"> - EK</span>
                                                 @elseif ($detail->info == 1)

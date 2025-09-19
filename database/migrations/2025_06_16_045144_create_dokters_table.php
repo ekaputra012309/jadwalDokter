@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('dokters', function (Blueprint $table) {
             $table->id();
             $table->string('nama_dokter');
+            $table->string('nama_singkat')->nullable();
             $table->string('keterangan')->nullable();
             $table->unsignedBigInteger('poli_id');
             $table->unsignedBigInteger('user_id');

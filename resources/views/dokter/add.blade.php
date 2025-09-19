@@ -21,13 +21,19 @@
                         {{-- Row 1: Nama Dokter & Spesialis --}}
                         <div class="row mb-3">
                             <div class="col-md-6">
-                                <label for="nama_dokter" class="form-label">Nama Dokter <span
+                                <label for="nama_dokter" class="form-label">Nama Lengkap Dokter <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="nama_dokter" name="nama_dokter"
-                                    placeholder="Nama Dokter" required>
+                                    placeholder="Nama Lengkap Dokter" required>
                             </div>
 
                             <div class="col-md-6">
+                                <label for="nama_singkat" class="form-label">Nama Singkat Dokter </label>
+                                <input type="text" class="form-control" id="nama_singkat" name="nama_singkat"
+                                    placeholder="Nama Singkat Dokter">
+                            </div>
+
+                            <div class="col-md-3">
                                 <label for="poli_id" class="form-label">Spesialis <span
                                         class="text-danger">*</span></label>
                                 <select name="poli_id" id="poli_id" class="form-control select2" required>

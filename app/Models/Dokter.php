@@ -12,6 +12,7 @@ class Dokter extends Model
 
     protected $fillable = [
         'nama_dokter',
+        'nama_singkat',
         'poli_id',
         'keterangan',
         'status',

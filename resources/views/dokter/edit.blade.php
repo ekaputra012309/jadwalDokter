@@ -25,12 +25,24 @@
                             {{-- Nama Dokter --}}
                             <div class="col-md-4">
                                 <label for="nama_dokter" class="form-label">
-                                    Nama Dokter <span class="text-danger">*</span>
+                                    Nama Lengkap Dokter <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" id="nama_dokter" name="nama_dokter"
                                     class="form-control @error('nama_dokter') is-invalid @enderror"
                                     value="{{ old('nama_dokter', $dokter->nama_dokter) }}" required>
                                 @error('nama_dokter')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="nama_singkat" class="form-label">
+                                    Nama Singkat Dokter
+                                </label>
+                                <input type="text" id="nama_singkat" name="nama_singkat"
+                                    class="form-control @error('nama_singkat') is-invalid @enderror"
+                                    value="{{ old('nama_singkat', $dokter->nama_singkat) }}">
+                                @error('nama_singkat')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

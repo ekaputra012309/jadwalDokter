@@ -8,11 +8,12 @@
         {{-- slider --}}
         <div id="carouselExampleControls" class="carousel slide carousel-fade" data-bs-ride="carousel">
             <div class="carousel-inner">
-                <div class="carousel-item active" data-bs-interval="10000">
-                    <div class="bg-overlay-inside"></div>
 
+                {{-- Jadwal Dokter --}}
+                <div class="carousel-item active" data-type="jadwal">
+                    <div class="bg-overlay-inside"></div>
                     <div class="capture position-relative">
-                        <div class=" w-100">
+                        <div class="w-100">
                             @php
                                 $firstHeader = $headers->first();
                                 $isHoliday = $firstHeader?->holiday == 1;
@@ -135,80 +136,28 @@
                             @endphp
 
                             @include('auth.front.isi')
-
                         </div>
-                    </div> <!-- .capture -->
+                    </div>
                 </div>
-                {{-- slider dokter --}}
-                {{-- Additional slides: Promo images --}}
-                @foreach ($dokters as $dokter)
-                    <div class="carousel-item">
-                        <div class="position-relative overflow-hidden">
 
-                            {{-- Background container with blur + dark overlay --}}
-                            <div class="carousel-bg-wrapper">
-                                <div class="carousel-bg"
-                                    style="background-image: url('{{ asset('storage/' . $dokter->gambar) }}');"></div>
-                                <div class="carousel-overlay-dark"></div>
-                            </div>
-
-                            {{-- Foreground image (sharp) --}}
-                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
-                                style="z-index: 2; position: relative;">
-                                <img src="{{ asset('storage/' . $dokter->gambar) }}"
-                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
-                                    alt="dokter">
-                            </div>
-
-                        </div>
+                {{-- Info Dokter (10 slide) --}}
+                @foreach ($dokters as $index => $dokter)
+                    <div class="carousel-item" data-type="info-dokter" data-index="{{ $index }}">
+                        <img src="{{ asset('storage/' . $dokter->gambar) }}" class="d-block w-100" alt="dokter">
                     </div>
                 @endforeach
 
-                {{-- Additional slides: Promo images --}}
-                @foreach ($promos as $promo)
-                    <div class="carousel-item">
-                        <div class="position-relative overflow-hidden">
-
-                            {{-- Background container with blur + dark overlay --}}
-                            <div class="carousel-bg-wrapper">
-                                <div class="carousel-bg"
-                                    style="background-image: url('{{ asset('storage/' . $promo->gambar) }}');"></div>
-                                <div class="carousel-overlay-dark"></div>
-                            </div>
-
-                            {{-- Foreground image (sharp) --}}
-                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
-                                style="z-index: 2; position: relative;">
-                                <img src="{{ asset('storage/' . $promo->gambar) }}"
-                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
-                                    alt="Promo">
-                            </div>
-
-                        </div>
+                {{-- Promo (4 slide) --}}
+                @foreach ($promos as $index => $promo)
+                    <div class="carousel-item" data-type="promo" data-index="{{ $index }}">
+                        <img src="{{ asset('storage/' . $promo->gambar) }}" class="d-block w-100" alt="promo">
                     </div>
                 @endforeach
 
-                {{-- Additional slides: Promo images --}}
-                @foreach ($infos as $info)
-                    <div class="carousel-item">
-                        <div class="position-relative overflow-hidden">
-
-                            {{-- Background container with blur + dark overlay --}}
-                            <div class="carousel-bg-wrapper">
-                                <div class="carousel-bg"
-                                    style="background-image: url('{{ asset('storage/' . $info->gambar) }}');"></div>
-                                <div class="carousel-overlay-dark"></div>
-                            </div>
-
-                            {{-- Foreground image (sharp) --}}
-                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
-                                style="z-index: 2; position: relative;">
-                                <img src="{{ asset('storage/' . $info->gambar) }}"
-                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
-                                    alt="info">
-                            </div>
-
-                        </div>
+                {{-- Info (2 slide) --}}
+                @foreach ($infos as $index => $info)
+                    <div class="carousel-item" data-type="info" data-index="{{ $index }}">
+                        <img src="{{ asset('storage/' . $info->gambar) }}" class="d-block w-100" alt="info">
                     </div>
                 @endforeach
 
@@ -223,12 +172,65 @@
     </button>
 
     <script>
-        const carousel = document.querySelector('#carouselExampleControls');
-        const carouselInstance = new bootstrap.Carousel(carousel, {
-            interval: 5000, // fallback for slides without custom interval
-            ride: 'carousel'
+        document.addEventListener("DOMContentLoaded", function() {
+            const carouselEl = document.getElementById("carouselExampleControls");
+            if (!carouselEl) return;
+
+            const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+                interval: false,
+                ride: false
+            });
+
+            const slides = Array.from(carouselEl.querySelectorAll('.carousel-item'));
+            const jadwalIdx = slides.findIndex(s => s.dataset.type === 'jadwal');
+
+            const infoDokter = slides.filter(s => s.dataset.type === 'info-dokter');
+            const promos = slides.filter(s => s.dataset.type === 'promo');
+            const infos = slides.filter(s => s.dataset.type === 'info');
+
+            // Helper: kelompokkan tiap 2 slide, lalu sisipkan jadwal
+            function makeGroupSeq(group, groupSize = 2) {
+                const seq = [];
+                for (let i = 0; i < group.length; i += groupSize) {
+                    // ambil sebanyak groupSize slide
+                    for (let j = 0; j < groupSize && (i + j) < group.length; j++) {
+                        seq.push(slides.indexOf(group[i + j]));
+                    }
+                    // setelah group selesai, kembali ke jadwal
+                    seq.push(jadwalIdx);
+                }
+                return seq;
+            }
+
+            // Bangun 1 full sequence
+            let sequence = [];
+            sequence.push(jadwalIdx);
+            sequence = sequence.concat(makeGroupSeq(infoDokter, 2)); // 3 slide → jadwal
+            sequence = sequence.concat(makeGroupSeq(promos, 3)); // 3 slide → jadwal
+            sequence = sequence.concat(makeGroupSeq(infos, 2)); // 2 slide → jadwal            
+
+            // Loop terus (jadikan infinite loop)
+            let pos = 0;
+
+            function showNext() {
+                const idx = sequence[pos];
+                carousel.to(idx);
+
+                // tentukan durasi berdasarkan jenis slide
+                let delay = (idx === jadwalIdx) ? 20000 : 10000;
+
+                pos++;
+                if (pos >= sequence.length) {
+                    pos = 0; // ulang
+                }
+                setTimeout(showNext, delay);
+            }
+
+            // start
+            showNext();
         });
     </script>
+
 
     <script>
         const TIMEZONE_OFFSET = 7 * 60 * 60 * 1000; // UTC+7 in ms

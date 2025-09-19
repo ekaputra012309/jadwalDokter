@@ -44,14 +44,15 @@
 
                         echo '<div class="card-body p-2" >';
                         foreach ($details as $detail) {
-                            $isWrapped = strlen($detail->dokter->nama_dokter) < 25;
-
+                            $nmdokter = !empty($detail->dokter->nama_singkat)
+                                ? $detail->dokter->nama_singkat
+                                : $detail->dokter->nama_dokter;
                             echo '<div class="d-flex justify-content-between mb-1 align-items-start">'; // Align top, not center
 
                             // Left: Doctor Info
                             echo '<div>';
                             echo '<div class="' . ($detail->info == 2 ? 'text-muted fs-5' : 'fw-bold fs-5') . '">';
-                            echo '<span class="wrap-indent" >' . $detail->dokter->nama_dokter . '</span>';
+                            echo '<span class="wrap-indent" >' . $nmdokter . '</span>';
                             echo '</div>';
                             echo '<div class="fst-italic fs-6 text-teal fw-bold" style="opacity: 0.7; padding-left: 1.5rem">';
                             echo $detail->dokter->keterangan ?? '';

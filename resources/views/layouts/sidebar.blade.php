@@ -83,6 +83,10 @@
                                 <a class="nav-link {{ request()->routeIs('user.index') ? 'active' : '' }}"
                                     href="{{ route('user.index') }}">User Manajemen</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('slider.edit') ? 'active' : '' }}"
+                                    href="{{ route('slider.edit') }}">Setting Slider</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

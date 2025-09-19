@@ -256,12 +256,17 @@
             // Bangun 1 full sequence
             let sequence = [];
             sequence.push(jadwalIdx);
-            sequence = sequence.concat(makeGroupSeq(infoDokter,
-                {{ $setslider->group_per_dokter }})); // 3 slide → jadwal
-            sequence = sequence.concat(makeGroupSeq(promos,
-            {{ $setslider->group_per_promo }})); // 3 slide → jadwal
-            sequence = sequence.concat(makeGroupSeq(infos,
-                {{ $setslider->group_per_info }})); // 2 slide → jadwal            
+            if ({{ $setslider->group_per_dokter }} > 0) {
+                sequence = sequence.concat(makeGroupSeq(infoDokter, {{ $setslider->group_per_dokter }}));
+            }
+
+            if ({{ $setslider->group_per_promo }} > 0) {
+                sequence = sequence.concat(makeGroupSeq(promos, {{ $setslider->group_per_promo }}));
+            }
+
+            if ({{ $setslider->group_per_info }} > 0) {
+                sequence = sequence.concat(makeGroupSeq(infos, {{ $setslider->group_per_info }}));
+            }
 
             // Loop terus (jadikan infinite loop)
             let pos = 0;

@@ -48,30 +48,30 @@
                 </div>
             </li>
 
-            @if (auth()->user()->role_id === 1)
-                <li class="nav-item">
-                    <a class="nav-link text-dark" data-bs-toggle="collapse" href="#slidersSubmenu" role="button"
-                        aria-expanded="false" aria-controls="slidersSubmenu">
-                        <i class="fas fa-table me-1"></i> Sliders <i class="fas fa-chevron-down float-end"></i>
-                    </a>
-                    <div class="collapse ps-3" id="slidersSubmenu">
-                        <ul class="nav flex-column">
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('promo.index') ? 'active' : '' }}"
-                                    href="{{ route('promo.index') }}">Promo</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('info.index') ? 'active' : '' }}"
-                                    href="{{ route('info.index') }}">Info</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('sdokter.index') ? 'active' : '' }}"
-                                    href="{{ route('sdokter.index') }}">Dokter</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" data-bs-toggle="collapse" href="#slidersSubmenu" role="button"
+                    aria-expanded="false" aria-controls="slidersSubmenu">
+                    <i class="fas fa-table me-1"></i> Sliders <i class="fas fa-chevron-down float-end"></i>
+                </a>
+                <div class="collapse ps-3" id="slidersSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('promo.index') ? 'active' : '' }}"
+                                href="{{ route('promo.index') }}">Promo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('info.index') ? 'active' : '' }}"
+                                href="{{ route('info.index') }}">Info</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('sdokter.index') ? 'active' : '' }}"
+                                href="{{ route('sdokter.index') }}">Dokter</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
 
+            @if (auth()->user()->role_id === 1)
                 <li class="nav-item">
                     <a class="nav-link text-dark" data-bs-toggle="collapse" href="#settingsSubmenu" role="button"
                         aria-expanded="false" aria-controls="settingsSubmenu">

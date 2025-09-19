@@ -50,6 +50,9 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('promo', PromoController::class);
     Route::resource('info', InfoController::class);
     Route::resource('sdokter', SDokterController::class);
+    
+    Route::get('/slider/edit', [HomeController::class, 'editSlider'])->name('slider.edit');
+    Route::put('/slider/{setSlider}', [HomeController::class, 'updateSlider'])->name('slider.update');
 });
 
 Route::get('/login', function () {

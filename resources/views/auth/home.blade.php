@@ -143,21 +143,72 @@
                 {{-- Info Dokter (10 slide) --}}
                 @foreach ($dokters as $index => $dokter)
                     <div class="carousel-item" data-type="info-dokter" data-index="{{ $index }}">
-                        <img src="{{ asset('storage/' . $dokter->gambar) }}" class="d-block w-100" alt="dokter">
+                        {{-- <img src="{{ asset('storage/' . $dokter->gambar) }}" class="d-block w-100" alt="dokter"> --}}
+                        <div class="position-relative overflow-hidden">
+
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $dokter->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
+
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $dokter->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="dokter">
+                            </div>
+                        </div>
                     </div>
                 @endforeach
 
                 {{-- Promo (4 slide) --}}
                 @foreach ($promos as $index => $promo)
                     <div class="carousel-item" data-type="promo" data-index="{{ $index }}">
-                        <img src="{{ asset('storage/' . $promo->gambar) }}" class="d-block w-100" alt="promo">
+                        {{-- <img src="{{ asset('storage/' . $promo->gambar) }}" class="d-block w-100" alt="promo"> --}}
+                        <div class="position-relative overflow-hidden">
+
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $promo->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
+
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $promo->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="Promo">
+                            </div>
+                        </div>
                     </div>
                 @endforeach
 
                 {{-- Info (2 slide) --}}
                 @foreach ($infos as $index => $info)
                     <div class="carousel-item" data-type="info" data-index="{{ $index }}">
-                        <img src="{{ asset('storage/' . $info->gambar) }}" class="d-block w-100" alt="info">
+                        {{-- <img src="{{ asset('storage/' . $info->gambar) }}" class="d-block w-100" alt="info"> --}}
+                        <div class="position-relative overflow-hidden">
+
+                            {{-- Background container with blur + dark overlay --}}
+                            <div class="carousel-bg-wrapper">
+                                <div class="carousel-bg"
+                                    style="background-image: url('{{ asset('storage/' . $info->gambar) }}');"></div>
+                                <div class="carousel-overlay-dark"></div>
+                            </div>
+
+                            {{-- Foreground image (sharp) --}}
+                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                style="z-index: 2; position: relative;">
+                                <img src="{{ asset('storage/' . $info->gambar) }}"
+                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                    alt="info">
+                            </div>
+                        </div>
                     </div>
                 @endforeach
 
@@ -205,9 +256,12 @@
             // Bangun 1 full sequence
             let sequence = [];
             sequence.push(jadwalIdx);
-            sequence = sequence.concat(makeGroupSeq(infoDokter, 2)); // 3 slide → jadwal
-            sequence = sequence.concat(makeGroupSeq(promos, 3)); // 3 slide → jadwal
-            sequence = sequence.concat(makeGroupSeq(infos, 2)); // 2 slide → jadwal            
+            sequence = sequence.concat(makeGroupSeq(infoDokter,
+                {{ $setslider->group_per_dokter }})); // 3 slide → jadwal
+            sequence = sequence.concat(makeGroupSeq(promos,
+            {{ $setslider->group_per_promo }})); // 3 slide → jadwal
+            sequence = sequence.concat(makeGroupSeq(infos,
+                {{ $setslider->group_per_info }})); // 2 slide → jadwal            
 
             // Loop terus (jadikan infinite loop)
             let pos = 0;
@@ -217,7 +271,7 @@
                 carousel.to(idx);
 
                 // tentukan durasi berdasarkan jenis slide
-                let delay = (idx === jadwalIdx) ? 20000 : 10000;
+                let delay = (idx === jadwalIdx) ? {{ $setslider->jadwal_time }} : {{ $setslider->other_time }};
 
                 pos++;
                 if (pos >= sequence.length) {

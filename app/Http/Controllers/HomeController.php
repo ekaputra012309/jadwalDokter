@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\SPromo;
 use App\Models\SInfo;
 use App\Models\SDokter;
+use App\Models\SettingSlider;
 use Carbon\Carbon;
 
 class HomeController extends Controller
@@ -30,11 +31,12 @@ class HomeController extends Controller
         $promos = SPromo::where('tgl_awal', '<=', $today)
             ->where('tgl_akhir', '>=', $today)
             ->get();
+        $setslider = SettingSlider::first();
 
         $infos = SInfo::all();
         $dokters = SDokter::all();
 
-        return view('auth.home', compact('headers', 'today', 'grouped', 'promos', 'infos', 'dokters'));
+        return view('auth.home', compact('headers', 'today', 'grouped', 'promos', 'infos', 'dokters', 'setslider'));
     }
 
     public function index2()
@@ -96,4 +98,40 @@ class HomeController extends Controller
         );
         return view('auth.profile', $data);
     }
+
+    public function editSlider()
+    {
+        $data = array(
+            'title' => 'Setting Slider',
+            'dataslider' => SettingSlider::first(),
+        );
+        return view('auth.setting_slider', $data);
+    }
+
+    public function updateSlider(Request $request, SettingSlider $setSlider)
+    {
+        $request->validate([
+            'user_id'          => 'required|exists:users,id',
+            'jadwal_time'      => 'required|integer',
+            'other_time'       => 'required|integer',
+            'group_per_dokter' => 'required|integer',
+            'group_per_promo'  => 'required|integer',
+            'group_per_info'   => 'required|integer',
+        ]);
+
+        $setSlider->update($request->only([
+            'user_id',
+            'jadwal_time',
+            'other_time',
+            'group_per_dokter',
+            'group_per_promo',
+            'group_per_info',
+        ]));
+
+        return redirect('/slider/edit')->with('toast', [
+            'type' => 'success', 
+            'message' => 'Update setting slider successfully.',
+        ]);
+    }
+
 }

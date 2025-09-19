@@ -14,6 +14,8 @@ use App\Http\Controllers\SDokterController;
 
 Route::get('/', [HomeController::class, 'index2']);
 Route::get('/v2', [HomeController::class, 'index']);
+// Route::get('/', [HomeController::class, 'index']);
+// Route::get('/v2', [HomeController::class, 'index2']);
 Route::get('/v3', [HomeController::class, 'index3']);
 
 Route::middleware(['auth'])->group(function () {

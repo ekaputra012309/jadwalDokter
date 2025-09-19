@@ -236,6 +236,9 @@
                 });
             }
 
+            // set true for duplicate , false to not be duplicate same dokter
+            let preventDuplicate = false;
+
             function updatedokterOptions() {
                 const jadwalItems = $('.jadwal-item');
                 const usedPairs = {};
@@ -260,6 +263,7 @@
                         const value = $(this).val();
                         $(this).prop('disabled', false);
                         if (
+                            preventDuplicate && // ✅ only block if flag is true
                             value &&
                             currentPoli &&
                             usedPairs[currentPoli] &&
@@ -399,7 +403,11 @@
 
                 $('#dokter-multi-select option').each(function() {
                     const value = $(this).val();
-                    $(this).prop('disabled', selectedDokterIds.includes(value));
+                    if (preventDuplicate) {
+                        $(this).prop('disabled', selectedDokterIds.includes(value));
+                    } else {
+                        $(this).prop('disabled', false); // allow duplicates
+                    }
                 });
 
                 $('#dokter-multi-select').trigger('change.select2');

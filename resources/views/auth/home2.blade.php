@@ -44,9 +44,10 @@
 
                         echo '<div class="card-body p-2" >';
                         foreach ($details as $detail) {
-                            $nmdokter = !empty($detail->dokter->nama_singkat)
-                                ? $detail->dokter->nama_singkat
-                                : $detail->dokter->nama_dokter;
+                            // $nmdokter = !empty($detail->dokter->nama_singkat)
+                            //     ? $detail->dokter->nama_singkat
+                            //     : $detail->dokter->nama_dokter;
+                            $nmdokter = $detail->dokter->nama_dokter;
                             echo '<div class="d-flex justify-content-between mb-1 align-items-start">'; // Align top, not center
 
                             // Left: Doctor Info

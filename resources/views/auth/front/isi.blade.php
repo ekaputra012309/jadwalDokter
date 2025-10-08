@@ -152,7 +152,7 @@
                                                     <span class="d-inline-flex align-items-center">
                                                         <i class="fas fa-circle"
                                                             style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
-                                                        Apotik
+                                                        Farmasi
                                                     </span>
                                                 </td>
                                             </tr>
@@ -281,7 +281,7 @@
                     <i class="fab fa-instagram"></i> @rssiagaraya
                 </span>
                 <span class="d-flex align-items-center gap-2">
-                    <i class="fab fa-edge"></i> www.rsorthopedisiagaraya.co.id
+                    <i class="fab fa-edge"></i> www.rsorthopedisiagaraya.id
                 </span>
             </div>
         </div>

@@ -8,7 +8,7 @@
         {{-- slider --}}
         <div id="carouselExampleControls" class="carousel slide carousel-fade" data-bs-ride="carousel">
             <div class="carousel-inner">
-                <div class="carousel-item active" data-bs-interval="20000">
+                <div class="carousel-item active" data-bs-interval="15000">
                     <div class="bg-overlay-inside"></div>
 
                     <div class="capture position-relative">
@@ -30,7 +30,7 @@
                                 $singleColumn = $isHoliday || $isSunday;
 
                                 $leftPoli = ['OT', 'PD', 'B', 'N', 'P'];
-                                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'drg', '-'];
+                                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'Gk', 'drg', '-'];
 
                                 function renderPoli($kodePolis, $grouped)
                                 {
@@ -141,18 +141,18 @@
                 </div>
                 {{-- slider dokter --}}
                 {{-- Additional slides: Promo images --}}
-                @foreach ($dokters as $dokter)
+                {{-- @foreach ($dokters as $dokter)
                     <div class="carousel-item" data-bs-interval="10000">
                         <div class="position-relative overflow-hidden">
 
-                            {{-- Background container with blur + dark overlay --}}
+                            Background container with blur + dark overlay
                             <div class="carousel-bg-wrapper">
                                 <div class="carousel-bg"
                                     style="background-image: url('{{ asset('storage/' . $dokter->gambar) }}');"></div>
                                 <div class="carousel-overlay-dark"></div>
                             </div>
 
-                            {{-- Foreground image (sharp) --}}
+                            Foreground image (sharp)
                             <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
                                 style="z-index: 2; position: relative;">
                                 <img src="{{ asset('storage/' . $dokter->gambar) }}"
@@ -162,7 +162,7 @@
 
                         </div>
                     </div>
-                @endforeach
+                @endforeach --}}
 
                 {{-- Additional slides: Promo images --}}
                 @foreach ($promos as $promo)
@@ -189,18 +189,18 @@
                 @endforeach
 
                 {{-- Additional slides: Promo images --}}
-                @foreach ($infos as $info)
+                {{-- @foreach ($infos as $info)
                     <div class="carousel-item" data-bs-interval="10000">
                         <div class="position-relative overflow-hidden">
 
-                            {{-- Background container with blur + dark overlay --}}
+                            Background container with blur + dark overlay
                             <div class="carousel-bg-wrapper">
                                 <div class="carousel-bg"
                                     style="background-image: url('{{ asset('storage/' . $info->gambar) }}');"></div>
                                 <div class="carousel-overlay-dark"></div>
                             </div>
 
-                            {{-- Foreground image (sharp) --}}
+                            Foreground image (sharp)
                             <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
                                 style="z-index: 2; position: relative;">
                                 <img src="{{ asset('storage/' . $info->gambar) }}"
@@ -210,7 +210,7 @@
 
                         </div>
                     </div>
-                @endforeach
+                @endforeach --}}
 
             </div>
         </div>

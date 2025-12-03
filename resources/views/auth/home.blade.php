@@ -31,7 +31,7 @@
                                 $singleColumn = $isHoliday || $isSunday;
 
                                 $leftPoli = ['OT', 'PD', 'B', 'N', 'P'];
-                                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'drg', '-'];
+                                $rightPoli = ['U', 'Ak', 'KO', 'A', 'JP', 'RAD', 'Gk', 'drg', '-'];
 
                                 function renderPoli($kodePolis, $grouped)
                                 {

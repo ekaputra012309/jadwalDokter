@@ -170,6 +170,15 @@
                                                     <span class="d-inline-flex align-items-center">
                                                         <i class="fas fa-circle"
                                                             style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                        BMD
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-0">
+                                                    <span class="d-inline-flex align-items-center">
+                                                        <i class="fas fa-circle"
+                                                            style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
                                                         Laboratorium
                                                     </span>
                                                 </td>

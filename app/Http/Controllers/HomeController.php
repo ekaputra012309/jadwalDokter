@@ -9,6 +9,7 @@ use App\Models\SPromo;
 use App\Models\SInfo;
 use App\Models\SDokter;
 use App\Models\SettingSlider;
+use App\Models\Fasilitas;
 use Carbon\Carbon;
 
 class HomeController extends Controller
@@ -32,11 +33,12 @@ class HomeController extends Controller
             ->where('tgl_akhir', '>=', $today)
             ->get();
         $setslider = SettingSlider::first();
+        $fasilitas = Fasilitas::all();
 
         $infos = SInfo::all();
         $dokters = SDokter::all();
 
-        return view('auth.home', compact('headers', 'today', 'grouped', 'promos', 'infos', 'dokters', 'setslider'));
+        return view('auth.home', compact('headers', 'today', 'grouped', 'promos', 'infos', 'dokters', 'setslider', 'fasilitas'));
     }
 
     public function index2()
@@ -50,10 +52,12 @@ class HomeController extends Controller
         ->where('template', '0') // only non-template if needed
         ->get();
 
+        $fasilitas = Fasilitas::all();
+
         $grouped = collect($headers)->flatMap(fn($h) => $h->details)
                 ->groupBy('poli.kode_poli'); // Group by kode_poli instead of ID
 
-        return view('auth.home2', compact('headers', 'today', 'grouped'));
+        return view('auth.home2', compact('headers', 'today', 'grouped', 'fasilitas'));
     }
 
     public function index3()
@@ -67,10 +71,12 @@ class HomeController extends Controller
         ->where('template', '0') // only non-template if needed
         ->get();
 
+        $fasilitas = Fasilitas::all();
+
         $grouped = collect($headers)->flatMap(fn($h) => $h->details)
                 ->groupBy('poli.kode_poli'); // Group by kode_poli instead of ID
 
-        return view('auth.home3', compact('headers', 'today', 'grouped'));
+        return view('auth.home3', compact('headers', 'today', 'grouped', 'fasilitas'));
     }
 
     public function preview($id)
@@ -84,11 +90,12 @@ class HomeController extends Controller
         ->where('id', $id);
 
         $headers = $headersQuery->get();
+        $fasilitas = Fasilitas::all();
 
         $grouped = collect($headers)->flatMap(fn($h) => $h->details)
                     ->groupBy('poli.kode_poli');
 
-        return view('auth.preview', compact('headers', 'today', 'grouped'));
+        return view('auth.preview', compact('headers', 'today', 'grouped', 'fasilitas'));
     }
 
     public function editProfile()

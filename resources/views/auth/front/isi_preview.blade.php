@@ -135,7 +135,20 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="w-100"> <!-- Ensures full width -->
                                     <table class="table table-borderless m-0 w-100 fw-bold align-middle p-0">
-                                        <tr>
+                                        <tbody>
+                                            @foreach ($fasilitas as $item)
+                                                <tr>
+                                                    <td class="p-0">
+                                                        <span class="d-inline-flex align-items-center">
+                                                            <i class="fas fa-circle"
+                                                                style="font-size: 0.5rem; margin-right: 0.5rem;"></i>
+                                                            {{ $item->nama_fasilitas }}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                        {{-- <tr>
                                             <td class="p-0">
                                                 <span class="d-inline-flex align-items-center">
                                                     <i class="fas fa-circle"
@@ -188,7 +201,7 @@
                                                     Ambulance
                                                 </span>
                                             </td>
-                                        </tr>
+                                        </tr> --}}
                                     </table>
                                 </div>
                             </div>

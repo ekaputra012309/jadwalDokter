@@ -11,6 +11,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\PromoController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\SDokterController;
+use App\Http\Controllers\FasilitasController;
 
 // Route::get('/', [HomeController::class, 'index2']);
 // Route::get('/v2', [HomeController::class, 'index']);
@@ -55,6 +56,10 @@ Route::middleware(['auth'])->group(function () {
     
     Route::get('/slider/edit', [HomeController::class, 'editSlider'])->name('slider.edit');
     Route::put('/slider/{setSlider}', [HomeController::class, 'updateSlider'])->name('slider.update');
+
+    Route::resource('fasilitass', FasilitasController::class);
+    Route::post('/fasilitass/delete-multiple', [FasilitasController::class, 'deleteMultiple'])->name('deleteFasilitas');
+    Route::get('/fasilitas/data', [FasilitasController::class, 'getData'])->name('fasilitas.data');
 });
 
 Route::get('/login', function () {

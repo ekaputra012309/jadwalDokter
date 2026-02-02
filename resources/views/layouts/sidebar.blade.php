@@ -26,6 +26,10 @@
                             <a class="nav-link {{ request()->routeIs('dokter.index') ? 'active' : '' }}"
                                 href="{{ route('dokter.index') }}">Dokter</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('fasilitass.index') ? 'active' : '' }}"
+                                href="{{ route('fasilitass.index') }}">Fasilitas</a>
+                        </li>
                     </ul>
                 </div>
             </li>
@@ -59,14 +63,14 @@
                             <a class="nav-link {{ request()->routeIs('promo.index') ? 'active' : '' }}"
                                 href="{{ route('promo.index') }}">Promo</a>
                         </li>
-                        <li class="nav-item">
+                        {{-- <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('info.index') ? 'active' : '' }}"
                                 href="{{ route('info.index') }}">Info</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('sdokter.index') ? 'active' : '' }}"
                                 href="{{ route('sdokter.index') }}">Dokter</a>
-                        </li>
+                        </li> --}}
                     </ul>
                 </div>
             </li>

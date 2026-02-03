@@ -79,6 +79,15 @@ class JadwalController extends Controller
             'info.*' => 'required|in:0,1,2,3',
         ]);
 
+        $exists = JadwalHeader::where('tanggal', $request->tanggal)->exists();
+
+        if ($exists) {
+            return back()->with('toast', [
+                'type' => 'danger',
+                'message' => 'Jadwal dengan tanggal ' . $request->tanggal . ' sudah ada.',
+            ]);
+        }
+
         DB::beginTransaction();
 
         try {

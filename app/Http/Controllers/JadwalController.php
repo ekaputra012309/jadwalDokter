@@ -82,10 +82,15 @@ class JadwalController extends Controller
         $exists = JadwalHeader::where('tanggal', $request->tanggal)->exists();
 
         if ($exists) {
+            Carbon::setLocale('id');
+        
+            $tanggal = Carbon::createFromFormat('Y-m-d', $request->tanggal)
+                ->translatedFormat('l, d F Y');
+        
             return back()->with('toast', [
                 'type' => 'danger',
-                'message' => 'Jadwal dengan tanggal ' . $request->tanggal . ' sudah ada.',
-            ]);
+                'message' => "Jadwal {$tanggal} sudah ada, mohon di cek kembali",
+            ])->withInput();
         }
 
         DB::beginTransaction();

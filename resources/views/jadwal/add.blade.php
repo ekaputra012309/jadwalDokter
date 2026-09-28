@@ -17,17 +17,18 @@
                         <div class="row mb-3">
                             <div class="col-md-4">
                                 <label for="tanggal">Tanggal Praktek</label>
-                                <input type="date" name="tanggal" class="form-control mb-4" value="{{ $datenow }}"
-                                    required>
+                                <input type="date" name="tanggal" id="tanggal" class="form-control mb-4"
+                                    value="{{ $datenow }}" required>
                                 <input type="hidden" name="template" value="0">
                             </div>
 
                             <div class="col-md-2">
                                 <label for="holiday">Holiday ?</label>
-                                <select name="holiday" class="form-control select2" required>
+                                <select id="holiday" class="form-control select2" disabled>
                                     <option value="0">Tidak</option>
                                     <option value="1">Ya</option>
                                 </select>
+                                <input type="hidden" name="holiday" id="holiday_value" value="0">
                             </div>
 
                             <div class="col-md-2">
@@ -367,7 +368,52 @@
                 });
             });
 
+            // check tanggal to match $dateholidays
+            function checkHoliday() {
+                let selectedDate = $('#tanggal').val();
+                let holidays = @json($dateholidays);
 
+                let holiday = holidays.find(function(item) {
+                    return item.date_holiday === selectedDate;
+                });
+
+                if (holiday) {
+                    // Holiday = 1
+                    $('#holiday').val('1').trigger('change');
+                    $('#holiday_value').val('1');
+
+                    // Template 13 can be selected
+                    $('#template option[value="13"]').prop('disabled', false);
+
+                } else {
+                    // Holiday = 0
+                    $('#holiday').val('0').trigger('change');
+                    $('#holiday_value').val('0');
+
+                    // Template 13 cannot be selected
+                    $('#template option[value="13"]').prop('disabled', true);
+
+                    // If template 13 was already selected, reset it
+                    if ($('#template').val() === '13') {
+                        $('#template').val('').trigger('change');
+                    }
+                }
+
+                // Refresh Select2
+                $('#template').trigger('change.select2');
+            }
+
+            $(document).ready(function() {
+
+                // Check when page first loads
+                checkHoliday();
+
+                // Check whenever tanggal changes
+                $('#tanggal').on('change', function() {
+                    checkHoliday();
+                });
+
+            });
         });
     </script>
 @endpush

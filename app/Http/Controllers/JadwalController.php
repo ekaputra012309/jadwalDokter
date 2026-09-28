@@ -7,6 +7,7 @@ use App\Models\JadwalHeader;
 use App\Models\JadwalDetail;
 use App\Models\Dokter;
 use App\Models\Poliklinik;
+use App\Models\Holidays;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -50,12 +51,15 @@ class JadwalController extends Controller
         $dokter = Dokter::with('poli')->get();
         $poli = Poliklinik::all();
         $template = JadwalHeader::where('template', '1')->get();
+        $holidays = Holidays::all();
+
         $data = array(
             'title' => 'Jadwal',
             'datadokter' => $dokter,
             'datapoli' => $poli,
             'datenow' => \Carbon\Carbon::now()->format('Y-m-d'),
             'datatemplate' => $template,
+            'dateholidays' => $holidays,
         );
         return view('jadwal.add', $data);
     }

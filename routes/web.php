@@ -12,6 +12,7 @@ use App\Http\Controllers\PromoController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\SDokterController;
 use App\Http\Controllers\FasilitasController;
+use App\Http\Controllers\HolidaysController;
 
 // Route::get('/', [HomeController::class, 'index2']);
 // Route::get('/v2', [HomeController::class, 'index']);
@@ -60,6 +61,10 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('fasilitass', FasilitasController::class);
     Route::post('/fasilitass/delete-multiple', [FasilitasController::class, 'deleteMultiple'])->name('deleteFasilitas');
     Route::get('/fasilitas/data', [FasilitasController::class, 'getData'])->name('fasilitas.data');
+
+    Route::resource('holidays', HolidaysController::class, ['except' => ['show']]);
+    Route::post('/holidays/delete-multiple', [HolidaysController::class, 'deleteMultiple'])->name('deleteHolidays');
+    Route::get('/holidays/data', [HolidaysController::class, 'getData'])->name('holidays.data');
 });
 
 Route::get('/login', function () {

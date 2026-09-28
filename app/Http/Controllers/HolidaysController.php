@@ -65,11 +65,11 @@ class HolidaysController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Holidays $holidays)
+    public function edit(Holidays $holiday)
     {
         $data = array(
             'title' => 'Holidays',
-            'dataholidays' => $holidays,
+            'dataholidays' => $holiday,
         );
         return view('holidays.edit', $data);
     }
@@ -77,7 +77,7 @@ class HolidaysController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Holidays $holidays)
+    public function update(Request $request, Holidays $holiday)
     {
         $request->validate([
             'date_holiday' => 'required|date',
@@ -85,7 +85,7 @@ class HolidaysController extends Controller
             'user_id' => 'required|exists:users,id',
         ]);
 
-        $holidays->update($request->all());
+        $holiday->update($request->all());
         return redirect('/holidays')->with('toast', [
             'type' => 'success', 
             'message' => 'Update Holidays successfully.',

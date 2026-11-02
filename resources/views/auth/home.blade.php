@@ -167,23 +167,58 @@
                 {{-- Promo (4 slide) --}}
                 @foreach ($promos as $index => $promo)
                     <div class="carousel-item" data-type="promo" data-index="{{ $index }}">
-                        {{-- <img src="{{ asset('storage/' . $promo->gambar) }}" class="d-block w-100" alt="promo"> --}}
                         <div class="position-relative overflow-hidden">
 
-                            {{-- Background container with blur + dark overlay --}}
-                            <div class="carousel-bg-wrapper">
-                                <div class="carousel-bg"
-                                    style="background-image: url('{{ asset('storage/' . $promo->gambar) }}');"></div>
-                                <div class="carousel-overlay-dark"></div>
-                            </div>
+                            {{-- 🎥 Check file type --}}
+                            @php
+                                $extension = strtolower(pathinfo($promo->gambar, PATHINFO_EXTENSION));
+                                $isVideo = in_array($extension, ['mp4', 'mov', 'avi']);
+                            @endphp
 
-                            {{-- Foreground image (sharp) --}}
-                            <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
-                                style="z-index: 2; position: relative;">
-                                <img src="{{ asset('storage/' . $promo->gambar) }}"
-                                    style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
-                                    alt="Promo">
-                            </div>
+                            @if ($isVideo)
+                                {{-- 🎥 VIDEO MODE --}}
+
+                                {{-- Background container with blur + dark overlay --}}
+                                <div class="carousel-bg-wrapper">
+                                    <video class="carousel-bg-video" autoplay loop muted playsinline
+                                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(20px) scale(1.1); transform: translate3d(0,0,0);">
+                                        <source src="{{ asset('storage/' . $promo->gambar) }}"
+                                            type="video/{{ $extension == 'mov' ? 'quicktime' : $extension }}">
+                                    </video>
+                                    <div class="carousel-overlay-dark"
+                                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1;">
+                                    </div>
+                                </div>
+
+                                {{-- Foreground video (sharp) --}}
+                                <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                    style="z-index: 2; position: relative;">
+                                    <video controls autoplay loop muted playsinline
+                                        style="width: 100vw; height: auto; max-height: 100vh; object-fit: contain;">
+                                        <source src="{{ asset('storage/' . $promo->gambar) }}"
+                                            type="video/{{ $extension == 'mov' ? 'quicktime' : $extension }}">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            @else
+                                {{-- 📸 IMAGE MODE --}}
+
+                                {{-- Background container with blur + dark overlay --}}
+                                <div class="carousel-bg-wrapper">
+                                    <div class="carousel-bg"
+                                        style="background-image: url('{{ asset('storage/' . $promo->gambar) }}');"></div>
+                                    <div class="carousel-overlay-dark"></div>
+                                </div>
+
+                                {{-- Foreground image (sharp) --}}
+                                <div class="d-flex justify-content-center align-items-center w-100 vh-100 mt-auto"
+                                    style="z-index: 2; position: relative;">
+                                    <img src="{{ asset('storage/' . $promo->gambar) }}"
+                                        style="width: 100vw; height: auto; object-fit: cover; object-position: center;"
+                                        alt="Promo">
+                                </div>
+                            @endif
+
                         </div>
                     </div>
                 @endforeach

@@ -45,7 +45,7 @@ class PromoController extends Controller
             'tgl_awal'      => 'required|date',
             'tgl_akhir'     => 'required|date|after_or_equal:tgl_awal',
             'gambar'        => 'required|array',
-            'gambar.*'      => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'gambar.*' => 'required|file|mimes:jpeg,png,jpg,mp4,mov,avi|max:20480',
             'keterangan'    => 'array',
             'keterangan.*'  => 'nullable|string|max:255',
         ]);
@@ -62,11 +62,18 @@ class PromoController extends Controller
 
         // ✅ Loop and insert each pair
         foreach ($gambarFiles as $index => $file) {
-            // Store the uploaded file
-            // Generate unique filename
-            $filename = uniqid() . '.' . $file->getClientOriginalExtension();            
-            $image = $manager->read($file)->toJpeg(50); // 50 = 50% quality (for JPEG only)            
-            Storage::disk('public')->put("promos/{$filename}", $image->toString());
+            $extension = strtolower($file->getClientOriginalExtension());
+            $filename = uniqid() . '.' . $extension;            
+
+            // 🎥 Check if the file is a video
+            if (in_array($extension, ['mp4', 'mov', 'avi'])) {
+                // Store raw video directly without Intervention Image
+                Storage::disk('public')->putFileAs('promos', $file, $filename);
+            } else {
+                // 📸 It's an image, safe to use Intervention Image
+                $image = $manager->read($file)->toJpeg(50); // 50% quality
+                Storage::disk('public')->put("promos/{$filename}", $image->toString());
+            }
 
             // Save to DB
             SPromo::create([
@@ -95,31 +102,39 @@ class PromoController extends Controller
 
     public function update(Request $request, SPromo $promo)
     {
+        // ✅ Fix 1: Validate as a single file item, not an array
         $request->validate([
-            'tgl_awal'     => 'required|date',
-            'tgl_akhir'    => 'required|date|after_or_equal:tgl_awal',
-            'keterangan'   => 'nullable|string|max:255',
-            'gambar'       => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'tgl_awal'   => 'required|date',
+            'tgl_akhir'  => 'required|date|after_or_equal:tgl_awal',
+            'keterangan' => 'nullable|string|max:255',
+            'gambar'     => 'nullable|file|mimes:jpeg,png,jpg,mp4,mov,avi|max:20480',
         ]);
 
-        // Update data
+        // Update basic text data
         $promo->tgl_awal    = $request->tgl_awal;
         $promo->tgl_akhir   = $request->tgl_akhir;
         $promo->keterangan  = $request->keterangan;
 
-        $manager = new ImageManager(new GdDriver());
-
         if ($request->hasFile('gambar')) {
-            // Hapus gambar lama
+            // Delete old file safely (works for both images and videos)
             if ($promo->gambar && Storage::disk('public')->exists($promo->gambar)) {
                 Storage::disk('public')->delete($promo->gambar);
             }
 
-            // Simpan gambar baru
             $file = $request->file('gambar');
-            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
-            $image = $manager->read($file)->toJpeg(50); // 50 = 50% quality (for JPEG only)            
-            Storage::disk('public')->put("promos/{$filename}", $image->toString());
+            $extension = strtolower($file->getClientOriginalExtension());
+            $filename = uniqid() . '.' . $extension;
+
+            // ✅ Fix 2: Handle both image processing and raw video uploads
+            if (in_array($extension, ['mp4', 'mov', 'avi'])) {
+                // Store video file directly
+                Storage::disk('public')->putFileAs('promos', $file, $filename);
+            } else {
+                // Process and store image file
+                $manager = new ImageManager(new GdDriver());
+                $image = $manager->read($file)->toJpeg(50); // 50% quality
+                Storage::disk('public')->put("promos/{$filename}", $image->toString());
+            }
 
             $promo->gambar = "promos/{$filename}";
         }

@@ -24,8 +24,23 @@
                         @forelse($promos as $promo)
                             <div class="col-sm-3 col-lg-3 mb-4">
                                 <div class="card">
-                                    <img src="{{ asset('storage/' . $promo->gambar) }}" class="card-img-top"
-                                        alt="Promo Image" style="height: 30%">
+                                    {{-- 🎥 Check if the file is a video or an image --}}
+                                    @php
+                                        $extension = pathinfo($promo->gambar, PATHINFO_EXTENSION);
+                                    @endphp
+
+                                    @if (in_array(strtolower($extension), ['mp4', 'mov', 'avi']))
+                                        {{-- Render Video Player --}}
+                                        <video class="card-img-top" controls style="max-height: 250px; object-fit: cover;">
+                                            <source src="{{ asset('storage/' . $promo->gambar) }}"
+                                                type="video/{{ $extension == 'mov' ? 'quicktime' : $extension }}">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    @else
+                                        {{-- Render Image --}}
+                                        <img src="{{ asset('storage/' . $promo->gambar) }}" class="card-img-top"
+                                            alt="Promo Image" style="height: 30%; object-fit: cover;">
+                                    @endif
 
                                     <div class="card-body">
                                         <h5 class="card-title d-flex justify-content-between align-items-center">

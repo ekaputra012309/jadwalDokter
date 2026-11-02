@@ -82,7 +82,12 @@
                     },
                     {
                         data: 'status',
-                        name: 'status'
+                        name: 'status',
+                        render: function(data, type, row) {
+                            return row.status_raw == '1' ?
+                                '<span class="badge bg-success">Aktif</span>' :
+                                '<span class="badge bg-danger">Nonaktif</span>';
+                        }
                     },
                     {
                         data: 'id',

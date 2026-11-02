@@ -48,11 +48,6 @@ class DokterController extends Controller
                 ->addColumn('poli.nama_poli', function ($row) {
                     return $row->poli->nama_poli ?? '-';
                 })
-                ->addColumn('status', function ($row) {
-                    return $row->status == '1'
-                        ? '<span class="badge bg-success">Aktif</span>'
-                        : '<span class="badge bg-danger">Nonaktif</span>';
-                })
                 ->addColumn('status_raw', function ($row) {
                     return $row->status;
                 })

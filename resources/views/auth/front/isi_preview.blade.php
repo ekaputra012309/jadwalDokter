@@ -1,6 +1,6 @@
 <div class="d-flex flex-column justify-content-center align-items-center mt-2">
     <div class="text-center mb-0">
-        <img src="{{ asset($clinicPrefix ? 'img/logors3.png' : 'img/logors3.png') }}" alt="logo rs">
+        <img src="{{ asset($clinicPrefix ? 'img/logors4.png' : 'img/logors4.png') }}" alt="logo rs">
     </div>
 
     <h1 class="fw-bold {{ $singleColumn ? 'my-3' : '' }}">
